@@ -138,6 +138,8 @@ export function useShader(canvas: RefObject<HTMLCanvasElement | null>, fragment:
       area.removeEventListener('pointermove', onMove);
       area.removeEventListener('pointerleave', onLeave);
       area.removeEventListener('pointerdown', onDown);
+      // Browsers keep only a few drawing contexts, so one that has left the page is given back.
+      setTimeout(() => { if (!element.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext(); });
     };
   }, [canvas, fragment]);
 

@@ -57,11 +57,17 @@ export interface FileUploadProps {
   text?: ReactNode;
   /** Gets the files, dropped or chosen. */
   onFiles: (files: File[]) => void;
-  /** The types that can be chosen, as for a file input. */
+  /** The types that it takes, as for a file input. Dropped files of other types are left out. A server still has to check them. */
   accept?: string;
   /** Whether it takes more than one file. @default true */
   multiple?: boolean;
   className?: string;
+}
+
+/** Whether a file is of one of the types in `accept`, as the picker decides it. */
+function fits(file: File, accept?: string) {
+  const types = accept?.split(',').map((type) => type.trim().toLowerCase()).filter(Boolean) ?? [];
+  return types.length === 0 || types.some((type) => (type.startsWith('.') ? file.name.toLowerCase().endsWith(type) : type.endsWith('/*') ? file.type.startsWith(type.slice(0, -1)) : file.type === type));
 }
 
 /** Takes files that are dropped on it. Pressing it opens the file picker. */
@@ -77,12 +83,13 @@ export function FileUpload({ title, text, onFiles, accept, multiple = true, clas
       onDrop={(event) => {
         event.preventDefault();
         setIsOver(false);
-        const files = [...event.dataTransfer.files];
+        const files = [...event.dataTransfer.files].filter((file) => fits(file, accept));
         if (files.length > 0) onFiles(multiple ? files : files.slice(0, 1));
       }}
     >
       <input type="file" accept={accept} multiple={multiple} aria-describedby={text ? id : undefined} onChange={(event) => {
-        onFiles([...(event.target.files ?? [])]);
+        const files = [...(event.target.files ?? [])];
+        if (files.length > 0) onFiles(files);
         event.target.value = '';
       }} />
       <UploadIcon size={22} />

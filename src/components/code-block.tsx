@@ -49,7 +49,7 @@ export function Snippet({ command, className }: SnippetProps) {
   const lines = [command].flat();
   return (
     <div className={cx('wui-snippet', className)}>
-      <pre tabIndex={0}><code>{lines.map((line) => <span key={line}>{line}{'\n'}</span>)}</code></pre>
+      <pre tabIndex={0}><code>{lines.map((line, index) => <span key={index}>{line}{'\n'}</span>)}</code></pre>
       <CopyButton text={lines.join('\n')} label="Copy command" iconOnly />
     </div>
   );

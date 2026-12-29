@@ -181,3 +181,21 @@ test('the README names every component, and its numbers are right', () => {
   assert.match(readme, new RegExp(`${components.length} React components`));
   assert.match(readme, new RegExp(`${Object.keys(assets).filter((name) => name.endsWith('Icon')).length} icons`));
 });
+
+test('the uptime never says more than was measured', () => {
+  const bar = (days) => html(ui.UptimeBar, { label: 'API', days });
+  assert.match(bar([null, null]), /<span>No data<\/span>/);
+  assert.match(bar([1, 1]), /100% uptime/);
+  assert.match(bar([1, 0.99999]), /99\.99% uptime/);
+  assert.match(bar([0.9998]), /99\.98% uptime/);
+});
+
+test('a server and a browser draw the same calendar on different days', (context) => {
+  const draw = () => [html(ui.Calendar, {}), html(ui.Calendar, { month: '2026-12' }), html(ui.Calendar, { value: '2026-12-29', min: '2026-12-02' })];
+  context.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 29) });
+  const first = draw();
+  context.mock.timers.setTime(Date.UTC(2027, 1, 3));
+  assert.deepEqual(draw(), first);
+  // The keyboard starts on a day that can be chosen.
+  assert.match(html(ui.Calendar, { month: '2026-12', min: '2026-12-10' }), /tabindex="0" aria-label="Thursday, December 10"/i);
+});

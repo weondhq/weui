@@ -33,7 +33,6 @@ export function OTPInput({ length = 6, value, onChange, onComplete, label, chara
         value={code}
         aria-label={label}
         disabled={disabled}
-        maxLength={length}
         inputMode={characters === 'digits' ? 'numeric' : 'text'}
         autoComplete="one-time-code"
         spellCheck={false}

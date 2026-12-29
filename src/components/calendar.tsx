@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../assets/icons.js';
 import { Button, IconButton } from './button.js';
 import { cx } from './cx.js';
@@ -10,6 +10,10 @@ const utc = (year: number, month: number, day: number) => new Date(Date.UTC(year
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 const from = (text: string) => new Date(`${text}T00:00:00Z`);
 const write = (date: Date, options: Intl.DateTimeFormatOptions) => date.toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+
+const never = () => () => {};
+/** The day where the person is. A server cannot know it, so there it is missing until the page runs. */
+const useToday = () => useSyncExternalStore(never, () => { const now = new Date(); return iso(utc(now.getFullYear(), now.getMonth(), now.getDate())); }, () => undefined);
 
 export interface CalendarProps {
   /** The chosen day as `2026-12-29`, or two of them in a list for a range. */
@@ -30,8 +34,12 @@ export interface CalendarProps {
 /** One month of days. Arrow keys move by day and week, Page Up and Page Down by month. */
 export function Calendar({ value, onChange, range = false, min, max, month, className }: CalendarProps) {
   const chosen = typeof value === 'string' ? [value, value] : [value?.[0], value?.[1] ?? value?.[0]];
-  const today = iso(new Date());
-  const [focus, setFocus] = useState(chosen[0] ?? (month ? `${month}-01` : today));
+  const today = useToday();
+  const isOut = (day: string) => (min !== undefined && day < min) || (max !== undefined && day > max);
+  /** The keyboard only stands on days that can be chosen. */
+  const inside = (day: string) => (min !== undefined && day < min ? min : max !== undefined && day > max ? max : day);
+  const [moved, setFocus] = useState<string>();
+  const focus = moved ?? inside(chosen[0] ?? (month ? `${month}-01` : (today ?? '2000-01-01')));
   const [hover, setHover] = useState<string>();
   const [side, setSide] = useState(0);
   const grid = useRef<HTMLDivElement>(null);
@@ -42,12 +50,11 @@ export function Calendar({ value, onChange, range = false, min, max, month, clas
   const start = new Date(first.getTime() - ((first.getUTCDay() + 6) % 7) * DAY);
   const isOpen = range && Array.isArray(value) && value.length === 1;
   const [low, high] = isOpen && hover ? [value[0], hover].sort() : chosen;
-  const isOut = (day: string) => (min !== undefined && day < min) || (max !== undefined && day > max);
   const go = (months: number) => {
     const target = utc(year, index + months, 1);
     const last = utc(year, index + months + 1, 0).getUTCDate();
     setSide(Math.sign(months));
-    setFocus(iso(utc(target.getUTCFullYear(), target.getUTCMonth(), Math.min(shown.getUTCDate(), last))));
+    setFocus(inside(iso(utc(target.getUTCFullYear(), target.getUTCMonth(), Math.min(shown.getUTCDate(), last)))));
   };
   const choose = (day: string) => {
     if (isOut(day)) return;
@@ -58,7 +65,7 @@ export function Calendar({ value, onChange, range = false, min, max, month, clas
   };
   const onKeyDown = (event: KeyboardEvent) => {
     const days = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
-    if (days) setFocus(iso(new Date(shown.getTime() + days * DAY)));
+    if (days) setFocus(inside(iso(new Date(shown.getTime() + days * DAY))));
     else if (event.key === 'PageUp') go(-1);
     else if (event.key === 'PageDown') go(1);
     else return;
@@ -66,7 +73,7 @@ export function Calendar({ value, onChange, range = false, min, max, month, clas
     requestAnimationFrame(() => grid.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus());
   };
   return (
-    <div className={cx('wui-calendar', className)}>
+    <div className={cx('wui-calendar', className)} style={focus === '2000-01-01' && !today ? { visibility: 'hidden' } : undefined}>
       <header>
         <strong aria-live="polite">{write(first, { month: 'long', year: 'numeric' })}</strong>
         <IconButton size="small" label="Previous month" icon={<ChevronLeftIcon size={14} />} onClick={() => go(-1)} />

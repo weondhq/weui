@@ -39,15 +39,22 @@ export function NumberInput({ value, defaultValue = 0, onChange, min = -Infinity
     setTyped(undefined);
     if (fitting !== current) onChange?.(fitting);
   };
+  const finish = () => {
+    if (typed === undefined) return;
+    const next = Number(typed.trim().replace(',', '.'));
+    // What is not a number leaves the old one in place.
+    if (typed.trim() && Number.isFinite(next)) set(next);
+    else setTyped(undefined);
+  };
   const button = (sign: 1 | -1, icon: ReactNode) => <button type="button" tabIndex={-1} aria-label={sign > 0 ? 'More' : 'Less'} disabled={sign > 0 ? current >= max : current <= min} onClick={(event) => set(current + sign * step * (event.shiftKey ? 10 : 1))}>{icon}</button>;
   return (
     <span className={cx('wui-number', className)}>
       {button(-1, <MinusIcon size={14} />)}
       <span>
-        <input {...field} role="spinbutton" aria-label={label} aria-valuenow={current} aria-valuemin={min === -Infinity ? undefined : min} aria-valuemax={max === Infinity ? undefined : max} inputMode="decimal" value={typed ?? current} onChange={(event) => setTyped(event.target.value)} onBlur={() => { if (typed !== undefined) set(Number(typed.replace(',', '.')) || 0); }} onKeyDown={(event) => {
+        <input {...field} role="spinbutton" aria-label={label} aria-valuenow={current} aria-valuemin={min === -Infinity ? undefined : min} aria-valuemax={max === Infinity ? undefined : max} inputMode="decimal" value={typed ?? current} onChange={(event) => setTyped(event.target.value)} onBlur={finish} onKeyDown={(event) => {
           const sign = { ArrowUp: 1, ArrowDown: -1 }[event.key];
           if (sign) { event.preventDefault(); set(current + sign * step * (event.shiftKey ? 10 : 1)); }
-          if (event.key === 'Enter' && typed !== undefined) set(Number(typed.replace(',', '.')) || 0);
+          if (event.key === 'Enter') finish();
         }} />
         {/* The same number again, so that it can roll. */}
         {typed === undefined && <b key={current} data-way={way || undefined} aria-hidden="true">{current}</b>}
@@ -109,8 +116,8 @@ export function TagInput({ value, onChange, placeholder, label, className }: Tag
     <span className={cx('wui-tags', className)} onClick={() => input.current?.focus()}>
       {value.map((tag) => <span key={tag}>{tag}<button type="button" aria-label={`Remove ${tag}`} onClick={() => onChange(value.filter((other) => other !== tag))}><CloseIcon size={11} strokeWidth={2.4} /></button></span>)}
       <input {...field} required={undefined} ref={input} aria-label={label} placeholder={value.length ? undefined : placeholder} value={text} onChange={(event) => (event.target.value.includes(',') ? add(event.target.value) : setText(event.target.value))} onBlur={() => add(text)} onKeyDown={(event) => {
-        if (event.key === 'Enter' && text) { event.preventDefault(); add(text); }
-        if (event.key === 'Backspace' && !text) onChange(value.slice(0, -1));
+        if (event.key === 'Enter' && text && !event.nativeEvent.isComposing) { event.preventDefault(); add(text); }
+        if (event.key === 'Backspace' && !text && value.length) onChange(value.slice(0, -1));
       }} />
     </span>
   );
@@ -167,8 +174,8 @@ export interface ToggleProps extends Omit<ComponentProps<'button'>, 'onChange'> 
 }
 
 /** A button that stays pressed, such as bold or favorite. */
-export function Toggle({ pressed, onChange, icon, className, children, ...props }: ToggleProps) {
+export function Toggle({ pressed, onChange, onClick, icon, className, children, ...props }: ToggleProps) {
   const [own, setOwn] = useState(false);
   const isOn = pressed ?? own;
-  return <button type="button" className={cx('wui-toggle', className)} aria-pressed={isOn} onClick={() => { setOwn(!isOn); onChange?.(!isOn); }} {...props}>{icon}{children}</button>;
+  return <button type="button" className={cx('wui-toggle', className)} aria-pressed={isOn} {...props} onClick={(event) => { onClick?.(event); setOwn(!isOn); onChange?.(!isOn); }}>{icon}{children}</button>;
 }

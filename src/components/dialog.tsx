@@ -58,6 +58,12 @@ export function Dialog({ open, onClose, title, description, children, actions, b
         event.preventDefault();
         if (!busy) onClose();
       }}
+      // Browsers close a dialog by themselves when Escape is pressed twice.
+      onClose={(event) => {
+        if (!open || event.target !== dialog.current) return;
+        if (busy) dialog.current.showModal();
+        else onClose();
+      }}
       // A press that starts inside, such as marking text, does not close the dialog when it ends outside.
       onPointerDown={(event) => { pressedOutside.current = event.target === dialog.current; }}
       onClick={(event) => {

@@ -240,6 +240,7 @@ export function SortableList<T>({ label, items, onChange, getKey, children, clas
     onChange(next);
   };
   const hold = (event: PointerEvent, key: string, from: number) => {
+    if (event.button !== 0) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     setHeld({ key, from, to: from, y: 0, start: event.clientY, heights: [...list.current!.children].map((row) => (row as HTMLElement).offsetHeight + 8) });
@@ -347,7 +348,7 @@ export function HoldButton({ onConfirm, duration = 1200, variant = 'danger', cla
   };
   useEffect(() => () => clearTimeout(timer.current), []);
   return (
-    <button type="button" className={cx('wui-button', 'wui-hold', className)} data-variant={variant} data-size="medium" data-held={isHeld || undefined} style={{ ...vars({ '--time': `${duration}ms` }), ...style }} onPointerDown={hold} onPointerUp={letGo} onPointerLeave={letGo} onPointerCancel={letGo} onBlur={letGo} onKeyDown={(event) => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); hold(); } }} onKeyUp={letGo} {...props}>
+    <button type="button" className={cx('wui-button', 'wui-hold', className)} data-variant={variant} data-size="medium" data-held={isHeld || undefined} style={{ ...vars({ '--time': `${duration}ms` }), ...style }} onPointerDown={(event) => { if (event.button === 0) hold(); }} onPointerUp={letGo} onPointerLeave={letGo} onPointerCancel={letGo} onBlur={letGo} onKeyDown={(event) => { if (event.key !== ' ' && event.key !== 'Enter') return; event.preventDefault(); if (!event.repeat) hold(); }} onKeyUp={letGo} {...props}>
       <span>{children}</span>
     </button>
   );

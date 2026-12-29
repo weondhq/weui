@@ -10,6 +10,15 @@ const OPTIONS = [
   { value: 'dark', label: <MoonIcon aria-label="Dark" /> },
 ] as const;
 
+/** Some browsers refuse storage, for example in a frame. The switch then works without a memory. */
+const stored = (use: (storage: Storage) => string | null | void) => {
+  try {
+    return use(localStorage) ?? null;
+  } catch {
+    return null;
+  }
+};
+
 export interface ThemeSwitcherProps {
   /** The theme, when you keep it yourself. Otherwise the switch sets `data-theme` on the page and remembers it. */
   value?: Theme;
@@ -25,7 +34,7 @@ export function ThemeSwitcher({ value, onChange, storageKey = 'theme', className
   const [own, setOwn] = useState<Theme>('system');
   useEffect(() => {
     if (value !== undefined) return;
-    const saved = localStorage.getItem(storageKey);
+    const saved = stored((storage) => storage.getItem(storageKey));
     if (saved === 'light' || saved === 'dark') {
       setOwn(saved);
       document.documentElement.dataset.theme = saved;
@@ -35,10 +44,10 @@ export function ThemeSwitcher({ value, onChange, storageKey = 'theme', className
     if (value === undefined) {
       setOwn(theme);
       if (theme === 'system') {
-        localStorage.removeItem(storageKey);
+        stored((storage) => storage.removeItem(storageKey));
         delete document.documentElement.dataset.theme;
       } else {
-        localStorage.setItem(storageKey, theme);
+        stored((storage) => storage.setItem(storageKey, theme));
         document.documentElement.dataset.theme = theme;
       }
     }

@@ -67,7 +67,7 @@ export function Combobox({ options, value, onChange, placeholder = 'Choose', emp
         aria-expanded={open}
         aria-controls={`${id}-list`}
         aria-autocomplete="list"
-        aria-activedescendant={open && found[at] ? `${id}-${found[at].value}` : undefined}
+        aria-activedescendant={open && found[at] ? `${id}-${at}` : undefined}
         autoComplete="off"
         placeholder={open ? 'Search' : placeholder}
         value={open ? query : (chosen?.label ?? '')}
@@ -80,10 +80,12 @@ export function Combobox({ options, value, onChange, placeholder = 'Choose', emp
             event.preventDefault();
             if (!open) return show();
             setAt((at + move + found.length) % Math.max(1, found.length));
-          } else if (event.key === 'Enter' && open) {
+          } else if (event.key === 'Enter' && open && !event.nativeEvent.isComposing) {
             event.preventDefault();
             choose(found[at]);
           } else if (event.key === 'Escape' && open) {
+            // Without this, Escape would also close a dialog around the field.
+            event.preventDefault();
             event.stopPropagation();
             setOpen(false);
           }
@@ -94,7 +96,7 @@ export function Combobox({ options, value, onChange, placeholder = 'Choose', emp
         // The field keeps the focus while the pointer chooses.
         <div ref={list} id={`${id}-list`} popover="manual" role="listbox" aria-label={label ?? placeholder} className={cx('wui-menu', 'wui-options')} style={{ width: root.current?.offsetWidth }} onPointerDown={(event) => event.preventDefault()}>
           {found.map((option, index) => (
-            <div key={option.value} id={`${id}-${option.value}`} role="option" aria-selected={option === chosen} data-at={index === at || undefined} ref={index === at ? (element) => { element?.scrollIntoView({ block: 'nearest' }); } : undefined} onPointerMove={() => setAt(index)} onClick={() => choose(option)}>
+            <div key={option.value} id={`${id}-${index}`} role="option" aria-selected={option === chosen} data-at={index === at || undefined} ref={index === at ? (element) => { element?.scrollIntoView({ block: 'nearest' }); } : undefined} onPointerMove={() => setAt(index)} onClick={() => choose(option)}>
               {option.icon}<span>{option.label}</span>{option.hint && <small>{option.hint}</small>}{option === chosen && <CheckIcon size={14} className="wui-menu-check" />}
             </div>
           ))}
@@ -145,7 +147,7 @@ export function CommandPalette({ open, onClose, commands, placeholder = 'What do
     command.onSelect();
   };
   return (
-    <dialog ref={(element) => { if (element && open !== element.open) { if (open) element.showModal(); else element.close(); } }} className={cx('wui-dialog', 'wui-command')} data-placement="top" aria-label={placeholder} onCancel={(event) => { event.preventDefault(); close(); }} onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
+    <dialog ref={(element) => { if (element && open !== element.open) { if (open) element.showModal(); else element.close(); } }} className={cx('wui-dialog', 'wui-command')} data-placement="top" aria-label={placeholder} onCancel={(event) => { event.preventDefault(); close(); }} onClose={() => { if (open) close(); }} onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
       {open && (
         <>
           <div className="wui-command-field">
@@ -163,7 +165,7 @@ export function CommandPalette({ open, onClose, commands, placeholder = 'What do
               onKeyDown={(event) => {
                 const move = { ArrowDown: 1, ArrowUp: -1 }[event.key];
                 if (move) setAt((at + move + found.length) % Math.max(1, found.length));
-                else if (event.key === 'Enter') run(found[at]);
+                else if (event.key === 'Enter' && !event.nativeEvent.isComposing) run(found[at]);
                 else return;
                 event.preventDefault();
               }}
@@ -172,7 +174,7 @@ export function CommandPalette({ open, onClose, commands, placeholder = 'What do
           </div>
           <div id={id} role="listbox" aria-label="Commands">
             {found.map((command, index) => (
-              <div key={command.label} className="wui-command-item">
+              <div key={`${command.group ?? ''} ${command.label}`} className="wui-command-item">
                 {command.group && command.group !== found[index - 1]?.group && <p>{command.group}</p>}
                 <div id={`${id}-${index}`} role="option" aria-selected={index === at} ref={index === at ? (element) => { element?.scrollIntoView({ block: 'nearest' }); } : undefined} onPointerMove={() => setAt(index)} onClick={() => run(command)}>{command.icon}<span>{command.label}</span>{command.keys && <Kbd keys={command.keys} />}</div>
               </div>

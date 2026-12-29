@@ -10,7 +10,8 @@ const RULES: Partial<Record<Language, RegExp>> = { tsx: JS, css: CSS, bash: BASH
 /** Cuts code into parts for the colors. Joined together, the parts are the code again. */
 export function tokenize(code: string, language: Language): { kind: TokenKind; text: string }[] {
   const rule = RULES[language];
-  if (!rule) return [{ kind: 'plain', text: code }];
+  // Very long texts stay plain, because the search for the parts would hold up the page.
+  if (!rule || code.length > 50_000) return [{ kind: 'plain', text: code }];
   const tokens: { kind: TokenKind; text: string }[] = [];
   let end = 0;
   for (const match of code.matchAll(rule)) {

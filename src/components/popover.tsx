@@ -39,6 +39,7 @@ export function Popover({ trigger, label, children, align = 'start', className }
   return (
     <span ref={root} className={cx('wui-menu-root')} onKeyDown={(event) => {
       if (event.key !== 'Escape' || !open) return;
+      event.preventDefault();
       event.stopPropagation();
       close();
     }}>

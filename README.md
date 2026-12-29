@@ -85,7 +85,7 @@ Four settings change every component at once. Put them on the page, or on a part
 
 Two functions belong to them: `toast()` shows a message in the `Toaster`, and `confetti()` celebrates.
 
-Every component has a page with live examples, their code and all of its properties.
+Every component has a page with live examples, their code and all of its properties. For AI assistants, [weond.com/ui/llms.txt](https://weond.com/ui/llms.txt) lists all of them as Markdown.
 
 Form controls, dialogs and accordions are built on the elements of the browser, so they work with forms, screen readers and the keyboard. Components pass any property they do not know to their HTML element, `ref` included.
 

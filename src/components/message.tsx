@@ -58,7 +58,7 @@ export function Reasoning({ children, running = false, seconds, label = 'Reasoni
 }
 
 export interface PromptSuggestionsProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'children'> {
-  /** What the suggestions are for. Only for screen readers. @default 'PromptSuggestions' */
+  /** What the suggestions are for. Only for screen readers. @default 'Suggestions' */
   label?: string;
   /** A text, or a text with an icon. */
   items: readonly (string | { text: string; icon?: ReactNode })[];
@@ -67,7 +67,7 @@ export interface PromptSuggestionsProps extends Omit<ComponentProps<'div'>, 'onS
 }
 
 /** Ways to begin, or to go on. */
-export function PromptSuggestions({ label = 'PromptSuggestions', items, onSelect, className, ...props }: PromptSuggestionsProps) {
+export function PromptSuggestions({ label = 'Suggestions', items, onSelect, className, ...props }: PromptSuggestionsProps) {
   return (
     <div className={cx('wui-suggestions', className)} role="group" aria-label={label} {...props}>
       {items.map((item) => {
@@ -88,7 +88,7 @@ export function Citations({ items, className, ...props }: CitationsProps) {
   return (
     <ol className={cx('wui-sources', className)} aria-label="Citations" {...props}>
       {items.map(({ title, href }, index) => (
-        <li key={href}>
+        <li key={index}>
           <a href={href}>
             <span>{index + 1}</span>
             <strong>{title}</strong>

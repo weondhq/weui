@@ -50,7 +50,10 @@ function Toast({ entry }: { entry: Entry }) {
     timer.current = setTimeout(close, left.current);
   };
   const pause = () => {
+    // The pointer and the focus can both stop it, but the time counts once.
+    if (timer.current === undefined) return;
     clearTimeout(timer.current);
+    timer.current = undefined;
     left.current = Math.max(1500, left.current - (Date.now() - startedAt.current));
   };
   // The time runs once per notice.

@@ -189,11 +189,12 @@ export interface UptimeBarProps extends Omit<ComponentProps<'div'>, 'children'> 
 export function UptimeBar({ label, days, describe = (ago) => (ago === 0 ? 'Today' : ago === 1 ? 'Yesterday' : `${ago} days ago`), className, ...props }: UptimeBarProps) {
   const [at, setAt] = useState<number | null>(null);
   const known = days.filter((day) => day !== null);
-  const share = known.length ? known.reduce((sum, day) => sum + day, 0) / known.length : 1;
-  const write = (value: number | null) => (value === null ? 'No data' : `${(value * 100).toFixed(value === 1 ? 0 : 2)}%`);
+  const share = known.length ? known.reduce((sum, day) => sum + day, 0) / known.length : null;
+  // Rounded down, because 99.999% is not 100%.
+  const write = (value: number | null) => (value === null ? 'No data' : value === 1 ? '100%' : `${(Math.floor(value * 10_000 + 1e-9) / 100).toFixed(2)}%`);
   return (
     <div className={cx('wui-uptime', className)} onPointerLeave={() => setAt(null)} {...props}>
-      <div><strong>{label}</strong><span>{at === null ? `${write(share)} uptime` : `${describe(days.length - 1 - at)}: ${write(days[at]!)}`}</span></div>
+      <div><strong>{label}</strong><span>{at === null ? (share === null ? write(share) : `${write(share)} uptime`) : `${describe(days.length - 1 - at)}: ${write(days[at]!)}`}</span></div>
       <div role="img" aria-label={`${label}: ${write(share)} in ${days.length} days`}>
         {days.map((day, index) => <i key={index} data-state={day === null ? 'unknown' : day >= 0.999 ? 'good' : day >= 0.97 ? 'fair' : 'bad'} style={{ animationDelay: `${index * 7}ms` }} onPointerEnter={() => setAt(index)} />)}
       </div>

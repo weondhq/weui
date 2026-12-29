@@ -49,6 +49,7 @@ export function Terminal({ title = 'Terminal', commands = {}, script = [], promp
   const field = useRef<HTMLInputElement>(null);
   const alive = useRef(0);
   const id = useRef(0);
+  const hadFocus = useRef(false);
   const { background, text, cursor, colors } = typeof theme === 'string' ? TERMINAL_THEMES[theme] : theme;
   const isCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(screen.current?.closest('[data-motion="off"]'));
   const add = (entry: Omit<Entry, 'id'>) => setEntries((all) => [...all.slice(-300), { ...entry, id: ++id.current }]);
@@ -75,6 +76,16 @@ export function Terminal({ title = 'Terminal', commands = {}, script = [], promp
     }
     setIsBusy(false);
   };
+
+  /** What a person starts ends the commands that type themselves. */
+  const start = (command: string) => {
+    alive.current++;
+    hadFocus.current = document.activeElement === field.current;
+    setTyped('');
+    void run(command);
+  };
+  // The field cannot be used while a command runs, and loses the focus.
+  useEffect(() => { if (!isBusy && hadFocus.current) { hadFocus.current = false; field.current?.focus({ preventScroll: true }); } }, [isBusy]);
 
   const latest = useRef(run);
   latest.current = run;
@@ -103,9 +114,7 @@ export function Terminal({ title = 'Terminal', commands = {}, script = [], promp
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Enter') {
-      const command = typed;
-      setTyped('');
-      void run(command);
+      start(typed);
     } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       event.preventDefault();
       const next = Math.min(history.length, Math.max(0, back + (event.key === 'ArrowUp' ? 1 : -1)));
@@ -134,7 +143,7 @@ export function Terminal({ title = 'Terminal', commands = {}, script = [], promp
       )}
       <div ref={screen} style={{ height }} role="log" aria-label="Output" tabIndex={0} onClick={() => { if (!getSelection()?.toString()) field.current?.focus({ preventScroll: true }); }}>
         {entries.map(({ id: entry, command, line }) => (command !== undefined
-          ? <p key={entry}><b aria-hidden="true">{prompt}</b>{interactive ? <button type="button" title="Run it again" disabled={isBusy} onClick={() => void run(command)}>{command}</button> : command}</p>
+          ? <p key={entry}><b aria-hidden="true">{prompt}</b>{interactive ? <button type="button" title="Run it again" disabled={isBusy} onClick={() => start(command)}>{command}</button> : command}</p>
           : <p key={entry} data-tone={line!.tone}>{line!.text}</p>))}
         <p className="wui-terminal-line" hidden={isBusy}>
           <b aria-hidden="true">{prompt}</b>
