@@ -1,0 +1,12 @@
+.wui-toaster { position: fixed; right: 16px; bottom: 16px; z-index: 1000; display: grid; gap: 8px; width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+.wui-toast { display: flex; align-items: flex-start; gap: 12px; padding: 14px 10px 14px 16px; border: 1px solid var(--wui-gray-5); border-radius: min(var(--r), 14px); background: var(--wui-page); box-shadow: var(--shadow); color: var(--wui-text); font-size: 14px; line-height: 1.45; pointer-events: auto; animation: wui-toast 0.35s var(--ease); }
+.wui-toast > i { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: var(--r-mark); background: var(--wui-accent); }
+.wui-toast[data-tone='good'] > i { background: light-dark(#04983f, #22c55e); }
+.wui-toast[data-tone='warning'] > i { background: var(--wui-amber-7); }
+.wui-toast[data-tone='bad'] > i { background: light-dark(var(--wui-red-7), #ef4444); }
+.wui-toast > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wui-toast strong { font-weight: 560; }
+.wui-toast p { margin: 2px 0 0; color: var(--wui-text-soft); }
+.wui-toast > div > .wui-button { margin-top: 10px; }
+.wui-toast > .wui-button { margin-block: -6px; }
+@keyframes wui-toast { from { opacity: 0; translate: 40px 0; } }

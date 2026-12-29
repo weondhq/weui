@@ -1,0 +1,43 @@
+.wui-choice { display: inline-flex; align-items: flex-start; gap: 10px; color: var(--wui-text); font-size: 15px; line-height: 1.4; cursor: pointer; }
+.wui-choice > span { min-width: 0; }
+.wui-choice small { display: block; margin-top: 2px; color: var(--wui-text-soft); font-size: 14px; }
+.wui-choice:has(:disabled) { color: var(--wui-text-soft); cursor: not-allowed; }
+.wui-choice--row { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 24px; }
+
+.wui-choice > .wui-box { appearance: none; position: relative; flex: none; width: 18px; height: 18px; margin: 1.5px 0 0; border: 1px solid var(--wui-gray-6); border-radius: var(--r-mark); background: var(--wui-page); cursor: inherit; transition: background-color 0.15s, border-color 0.15s; }
+.wui-choice > .wui-box:is(:checked, :indeterminate) { border-color: var(--wui-accent); background: var(--wui-accent); }
+.wui-choice > .wui-box::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; scale: 0.4; transition: opacity 0.12s, scale 0.25s var(--ease); }
+.wui-choice > .wui-box:is(:checked, :indeterminate)::after { opacity: 1; scale: 1; }
+.wui-choice > .wui-box[type='checkbox']::after { clip-path: polygon(18% 48%, 26% 40%, 42% 56%, 74% 22%, 82% 30%, 42% 72%); }
+.wui-choice > .wui-box[type='checkbox']:indeterminate::after { clip-path: inset(43% 22%); }
+/* One of several stands on its corner, so that it cannot be taken for a checkbox. With a radius it becomes round. */
+.wui-choice > .wui-box[type='radio'] { width: 16px; height: 16px; margin: 2.5px 1px 0 3px; border-radius: var(--r); rotate: 45deg; }
+.wui-choice > .wui-box[type='radio']::after { clip-path: inset(29% round var(--r)); }
+.wui-choice > :disabled { opacity: 0.5; }
+
+.wui-choice > .wui-switch { appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0.5px 0 0; border: 0; border-radius: var(--r); background: var(--wui-gray-6); cursor: inherit; transition: background-color 0.2s; }
+.wui-choice > .wui-switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: var(--r-in); background: #fff; transition: translate 0.25s var(--ease), width 0.2s; }
+.wui-choice:active > .wui-switch:enabled::before { width: 17px; }
+.wui-choice:active > .wui-switch:checked:enabled::before { translate: 11px 0; }
+.wui-choice > .wui-switch:checked { background: var(--wui-accent); }
+.wui-choice > .wui-switch:checked::before { translate: 14px 0; }
+
+.wui-radios { min-width: 0; margin: 0; padding: 0; border: 0; }
+.wui-radios > legend { margin: 0 0 10px; padding: 0; color: var(--wui-text); font-size: 14px; font-weight: 520; line-height: 1.45; }
+.wui-radios > div { display: grid; gap: 12px; }
+.wui-radios[data-kind='tiles'] > div { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; overflow: clip; padding: 1px; border-radius: var(--r-box); background: var(--wui-line); }
+.wui-radios[data-kind='tiles'] .wui-choice { padding: 14px 16px; background: var(--wui-page); transition: background-color 0.15s; }
+.wui-radios[data-kind='tiles'] .wui-choice:has(:checked) { background: var(--wui-purple-2); }
+
+.wui-segments { position: relative; display: inline-flex; max-width: 100%; padding: 2px; border: 1px solid var(--wui-line); border-radius: var(--r); background: var(--wui-surface); }
+.wui-segments[data-slides]::before { content: ''; position: absolute; top: 0; left: 0; width: var(--w); height: var(--h); border-radius: var(--r-in); background: var(--wui-solid); translate: var(--x) var(--y); transition: translate 0.28s var(--ease), width 0.28s var(--ease); }
+.wui-segments label { position: relative; display: flex; min-width: 0; cursor: pointer; }
+.wui-segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.wui-segments span { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; color: var(--wui-text-soft); font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; border-radius: var(--r-in); transition: color 0.15s; }
+.wui-segments[data-size='small'] span { height: 26px; padding: 0 10px; font-size: 13px; }
+.wui-segments label:hover span { color: var(--wui-text); }
+.wui-segments :checked + span { color: var(--wui-on-solid); }
+.wui-segments:not([data-slides]) :checked + span { background: var(--wui-solid); }
+.wui-segments label:hover :checked + span { color: var(--wui-on-solid); }
+.wui-segments :focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wui-segments label:has(:disabled) { opacity: 0.5; cursor: not-allowed; }

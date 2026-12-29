@@ -1,0 +1,13 @@
+.wui-breadcrumbs { color: var(--wui-text-soft); font-size: 14px; line-height: 1.5; }
+.wui-breadcrumbs ol, .wui-pagination ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.wui-breadcrumbs li { display: flex; align-items: center; }
+.wui-breadcrumbs li + li::before { content: ''; width: 5px; height: 5px; margin-inline: 10px; border-radius: var(--r-mark); background: var(--wui-gray-5); }
+.wui-breadcrumbs a { color: inherit; text-decoration: none; }
+.wui-breadcrumbs a:hover, .wui-breadcrumbs [aria-current] { color: var(--wui-text); }
+.wui-pagination { color: var(--wui-text); font-size: 14px; font-variant-numeric: tabular-nums; }
+.wui-pagination ul { gap: 2px; }
+.wui-pagination li > * { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 6px; border: 0; border-radius: var(--r); background: none; color: inherit; font: inherit; line-height: 1; text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+.wui-pagination li > :is(a, button) { cursor: pointer; }
+.wui-pagination li > :is(a, button):not(:disabled):hover { background: var(--wui-gray-3); }
+.wui-pagination li > [aria-current]:is(a, button), .wui-pagination li > [aria-current]:is(a, button):hover { background: var(--wui-solid); color: var(--wui-on-solid); }
+.wui-pagination li > :disabled { opacity: 0.4; cursor: not-allowed; }

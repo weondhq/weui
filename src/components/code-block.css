@@ -1,0 +1,22 @@
+.wui-code, .wui-snippet { position: relative; min-width: 0; overflow: clip; border: 1px solid var(--wui-line); border-radius: min(var(--r), 14px); background: var(--wui-surface); color: var(--wui-text); font-size: 14px; }
+.wui-code pre, .wui-snippet pre { margin: 0; overflow-x: auto; font-family: var(--wui-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace); font-size: 14px; line-height: 1.7; tab-size: 2; scrollbar-width: thin; }
+.wui-code pre { padding: 16px 0; }
+.wui-code code, .wui-snippet code { display: block; width: fit-content; min-width: 100%; font: inherit; white-space: pre; }
+.wui-code code > span { display: block; padding: 0 56px 0 18px; }
+.wui-code [data-marked] { background: var(--wui-purple-3); box-shadow: inset 2px 0 var(--wui-accent); }
+.wui-code [data-numbers] code { counter-reset: line; }
+.wui-code [data-numbers] code > span::before { counter-increment: line; content: counter(line); display: inline-block; width: 2ch; margin-right: 18px; color: var(--wui-text-soft); text-align: right; user-select: none; }
+.wui-code i { font-style: normal; }
+.wui-code [data-kind='comment'] { color: var(--wui-text-soft); }
+.wui-code [data-kind='string'] { color: var(--wui-green-9); }
+.wui-code [data-kind='keyword'] { color: var(--wui-purple-9); }
+.wui-code [data-kind='tag'] { color: var(--wui-sky-9); }
+.wui-code [data-kind='name'] { color: var(--wui-amber-9); }
+.wui-code [data-kind='number'] { color: var(--wui-red-9); }
+.wui-code-title { display: flex; align-items: center; min-height: 44px; padding: 0 56px 0 18px; border-bottom: 1px solid var(--wui-line); color: var(--wui-text-soft); }
+.wui-code > .wui-button { position: absolute; top: 6px; right: 6px; z-index: 1; background: var(--wui-surface); }
+.wui-snippet { display: flex; align-items: flex-start; }
+.wui-snippet pre { flex: 1; min-width: 0; padding: 8px 0 8px 16px; }
+.wui-snippet span { display: block; padding-right: 8px; }
+.wui-snippet span::before { content: '$ '; color: var(--wui-text-soft); user-select: none; }
+.wui-snippet > .wui-button { margin: 4px; }

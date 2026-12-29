@@ -1,0 +1,14 @@
+.wui-accordion { color: var(--wui-text); font-size: 15px; line-height: 1.55; }
+.wui-accordion > details { border-bottom: 1px solid var(--wui-line); }
+.wui-accordion > details:first-child { border-top: 1px solid var(--wui-line); }
+.wui-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; border-radius: min(var(--r), 12px); font-weight: 500; list-style: none; cursor: pointer; }
+.wui-accordion summary::-webkit-details-marker { display: none; }
+.wui-accordion summary > svg { flex: none; color: var(--wui-text-soft); transition: rotate 0.28s var(--ease); }
+.wui-accordion [open] > summary > svg { rotate: 45deg; }
+.wui-accordion details > div { max-width: 46em; padding: 0 40px 20px 0; color: var(--wui-text-soft); }
+.wui-accordion[data-kind='boxes'] { display: grid; gap: 8px; }
+.wui-accordion[data-kind='boxes'] > details { border: 1px solid var(--wui-line); border-radius: min(var(--r), 14px); transition: border-color 0.15s, background-color 0.15s; }
+.wui-accordion[data-kind='boxes'] > details:is([open], :hover) { border-color: var(--wui-gray-5); }
+.wui-accordion[data-kind='boxes'] > [open] { background: var(--wui-surface); }
+.wui-accordion[data-kind='boxes'] summary { padding: 14px 18px; }
+.wui-accordion[data-kind='boxes'] details > div { padding: 0 40px 18px 18px; }

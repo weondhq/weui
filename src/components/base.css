@@ -1,0 +1,33 @@
+/*
+ * What all parts share. Four settings change all of them at once, on the page or on a part of it:
+ * --wui-radius, data-motion="off", data-icons="off" and data-theme. No gradients, and a shadow only on what floats.
+ */
+:where(:root) { --wui-radius: 0px; }
+.wui {
+  --focus: var(--wui-link);
+  --shadow: 0 16px 40px light-dark(rgb(13 13 15 / 0.14), rgb(0 0 0 / 0.6));
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Controls take the radius as it is. What lies inside of them, frames and small marks follow it. */
+  --r: var(--wui-radius);
+  --r-in: max(0px, calc(var(--wui-radius) - 3px));
+  --r-box: min(calc(var(--wui-radius) * 1.25), 18px);
+  --r-mark: min(calc(var(--wui-radius) * 0.6), 6px);
+}
+:where(.wui, .wui *) { box-sizing: border-box; }
+:where(.wui-accordion, .wui-facts, .wui-message, .wui-note, .wui-table, .wui-tabs) a:not([class]) { color: var(--wui-link); text-underline-offset: 3px; }
+.wui:focus-visible, .wui :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Parts that open grow to their height, where the browser can. */
+@supports (interpolate-size: allow-keywords) {
+  .wui { interpolate-size: allow-keywords; }
+  .wui details::details-content { height: 0; overflow: clip; transition: height 0.28s var(--ease), content-visibility 0.28s allow-discrete; }
+  .wui details[open]::details-content { height: auto; }
+}
+
+[data-icons='off'] :is(.wui-button:not(.wui-button--icon), .wui-badge, .wui-note, .wui-chip, .wui-menu > *) > svg:not(.wui-menu-check),
+[data-icons='off'] :is(.wui-empty > span:first-child, .wui-input-side:has(> svg), .wui-card-icon, .wui-stat-icon) { display: none; }
+
+[data-motion='off'] :is(.wui, .wui *, .wui::before, .wui::after, .wui *::before, .wui *::after, .wui details::details-content) { transition: none; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wui, .wui *, .wui::before, .wui::after, .wui *::before, .wui *::after, .wui details::details-content { transition: none; animation: none; }
+}

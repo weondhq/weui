@@ -1,0 +1,14 @@
+/* The color is in the area or in the bar. The icon has the color of the text. */
+.wui-note { --mark: var(--wui-purple-7); --tint: var(--wui-purple-2); --edge: var(--wui-purple-5); --front: #fff; position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid transparent; border-radius: min(var(--r), 14px); color: var(--wui-text); font-size: 15px; line-height: 1.5; }
+.wui-note[data-tone='good'] { --mark: var(--wui-green-7); --tint: var(--wui-green-2); --edge: var(--wui-green-5); }
+.wui-note[data-tone='warning'] { --mark: var(--wui-amber-7); --tint: var(--wui-amber-2); --edge: var(--wui-amber-5); --front: #010101; }
+.wui-note[data-tone='bad'] { --mark: var(--wui-red-7); --tint: var(--wui-red-2); --edge: var(--wui-red-5); }
+.wui-note[data-kind='bar'] { padding-left: 24px; background: var(--wui-gray-2); }
+.wui-note[data-kind='bar']::before { content: ''; position: absolute; top: 9px; bottom: 9px; left: 9px; width: 3px; border-radius: var(--r-mark); background: var(--mark); }
+.wui-note[data-kind='box'] { border-color: var(--edge); background: var(--tint); }
+.wui-note[data-kind='solid'] { background: var(--mark); color: var(--front); }
+.wui-note > svg { flex: none; margin-top: 3px; }
+.wui-note > div { flex: 1; min-width: 0; color: var(--wui-text-soft); }
+.wui-note strong { display: block; color: var(--wui-text); font-weight: 540; }
+.wui-note[data-kind='solid'] > div, .wui-note[data-kind='solid'] strong { color: inherit; }
+.wui-note > :is(a, button) { align-self: center; }

@@ -1,0 +1,7 @@
+.wui-status { display: inline-flex; align-items: center; gap: 8px; color: var(--wui-text); font-size: 14px; font-weight: 500; line-height: 1.4; }
+.wui-status i { flex: none; width: 8px; height: 8px; border-radius: var(--r-mark); background: var(--wui-gray-6); }
+.wui-status[data-state='ready'] i { background: light-dark(#04983f, #22c55e); }
+.wui-status[data-state='building'] i { background: var(--wui-amber-7); animation: wui-status 1.2s ease-in-out infinite alternate; }
+.wui-status[data-state='failed'] i { background: light-dark(var(--wui-red-7), #ef4444); }
+.wui-status[data-state='stopped'] i { border: 1.5px solid var(--wui-gray-6); background: none; }
+@keyframes wui-status { to { opacity: 0.35; } }

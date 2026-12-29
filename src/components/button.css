@@ -1,0 +1,33 @@
+.wui-button { --height: 40px; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; height: var(--height); padding: 0 16px; border: 1px solid transparent; border-radius: var(--r); background: transparent; color: var(--wui-text); font-family: inherit; font-size: 15px; font-weight: 520; line-height: 1; letter-spacing: normal; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s, scale 0.2s var(--ease), translate 0.12s, box-shadow 0.12s; }
+.wui-button:active:enabled, a.wui-button:active { scale: 0.97; }
+.wui-button[data-size='small'] { --height: 32px; padding: 0 12px; font-size: 14px; }
+.wui-button[data-size='large'] { --height: 48px; padding: 0 22px; font-size: 16px; }
+.wui-button--icon, .wui-button--icon[data-size] { width: var(--height); padding: 0; }
+.wui-button svg { flex: none; }
+.wui-button[data-kind='solid'] { background: var(--wui-solid); color: var(--wui-on-solid); }
+.wui-button[data-kind='accent'] { background: var(--wui-accent); color: var(--wui-on-accent); }
+.wui-button[data-kind='danger'] { background: var(--wui-red-7); color: #fff; }
+.wui-button[data-kind='soft'] { background: var(--wui-purple-3); color: var(--wui-purple-9); }
+/* It has a lower edge, and pressing pushes it down. */
+.wui-button[data-kind='raised'] { border-color: var(--wui-gray-6); background: var(--wui-page); box-shadow: 0 3px 0 var(--wui-gray-6); translate: 0 -2px; }
+.wui-button[data-kind='raised']:active:enabled, a.wui-button[data-kind='raised']:active { box-shadow: 0 0 0 var(--wui-gray-6); scale: 1; translate: 0 1px; }
+.wui-button[data-kind='line'] { border-color: var(--wui-gray-5); background: var(--wui-page); }
+.wui-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.wui-button[aria-busy='true'] { opacity: 0.8; cursor: progress; }
+@media (hover: hover) {
+  .wui-button[data-kind='solid']:hover:enabled, a.wui-button[data-kind='solid']:hover { background: var(--wui-solid-hover); }
+  .wui-button[data-kind='accent']:hover:enabled, a.wui-button[data-kind='accent']:hover { background: var(--wui-accent-hover); }
+  .wui-button[data-kind='danger']:hover:enabled, a.wui-button[data-kind='danger']:hover { background: var(--wui-red-8); }
+  .wui-button[data-kind='soft']:hover:enabled, a.wui-button[data-kind='soft']:hover { background: var(--wui-purple-4); }
+  .wui-button[data-kind='raised']:hover:enabled, a.wui-button[data-kind='raised']:hover { background: var(--wui-gray-2); }
+  .wui-button[data-kind='line']:hover:enabled, a.wui-button[data-kind='line']:hover { border-color: var(--wui-text); }
+  .wui-button[data-kind='quiet']:hover:enabled, a.wui-button[data-kind='quiet']:hover { background: var(--wui-gray-3); }
+}
+
+.wui-button-group { display: inline-flex; }
+.wui-button-group > .wui-button { position: relative; }
+.wui-button-group > .wui-button:active:enabled { scale: 1; }
+.wui-button-group > .wui-button:not(:first-child) { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.wui-button-group > .wui-button:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.wui-button-group > .wui-button:is(:hover, :focus-visible) { z-index: 1; }
+.wui-button-group > .wui-button:is([data-kind='solid'], [data-kind='accent']):not(:first-child) { margin-left: 1px; }

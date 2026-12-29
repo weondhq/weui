@@ -1,0 +1,2 @@
+.wui-kbd { display: inline-flex; flex: none; gap: 2px; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1; }
+.wui-kbd kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-mark); border: 1px solid var(--wui-line); background: var(--wui-surface); color: var(--wui-text-soft); font: inherit; }

@@ -1,0 +1,27 @@
+.wui-meter { --fill: var(--wui-accent); display: grid; gap: 8px; min-width: 0; color: var(--wui-text); font-size: 14px; line-height: 1.4; }
+.wui-meter[data-level='high'] { --fill: var(--wui-amber-7); }
+.wui-meter[data-level='full'] { --fill: var(--wui-red-7); }
+.wui-meter > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.wui-meter > div:first-child span:last-child { color: var(--wui-text-soft); }
+.wui-meter[data-kind='blocks'] > [role='meter'] { display: flex; gap: 2px; height: 10px; }
+.wui-meter[data-kind='blocks'] i { flex: 1; border-radius: min(var(--r), 2.5px); background: var(--wui-gray-4); transition: background-color 0.2s; }
+.wui-meter[data-kind='blocks'] i[data-on] { background: var(--fill); }
+.wui-meter[data-kind='line'] > [role='meter'] { overflow: clip; height: 6px; border-radius: var(--r); background: var(--wui-gray-4); }
+.wui-meter[data-kind='line'] i { display: block; height: 100%; border-radius: inherit; background: var(--fill); transition: width 0.6s var(--ease); }
+.wui-meter[data-kind='ring'] { grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+.wui-meter[data-kind='ring'] > div:first-child { display: grid; order: 1; }
+.wui-meter[data-kind='ring'] > [role='meter'] { position: relative; display: grid; place-items: center; width: 56px; height: 56px; }
+.wui-meter[data-kind='ring'] svg { position: absolute; inset: 0; rotate: -90deg; }
+.wui-meter[data-kind='ring'] circle { fill: none; stroke: var(--wui-gray-4); stroke-width: 4; }
+.wui-meter[data-kind='ring'] circle + circle { stroke: var(--fill); transition: stroke-dasharray 0.6s var(--ease); }
+.wui-meter[data-kind='ring'] [role='meter'] > span { position: relative; font-size: 13px; font-weight: 520; }
+.wui-bars { display: inline-flex; align-items: flex-end; gap: 2px; }
+.wui-bars i { width: 6px; border-radius: min(var(--r), 3px); background: var(--wui-gray-6); transform-origin: bottom; animation: wui-grow 0.5s var(--ease) backwards; }
+@keyframes wui-grow { from { scale: 1 0; } }
+.wui-bars i[data-tone='strong'] { background: var(--wui-solid); }
+.wui-bars i[data-tone='busy'] { background: var(--wui-amber-7); }
+.wui-bars i[data-tone='bad'] { background: light-dark(var(--wui-red-7), #ef4444); }
+.wui-sparkline { display: block; max-width: 100%; overflow: visible; }
+.wui-sparkline path { fill: none; stroke: var(--wui-purple-9); stroke-width: 1.5; stroke-dasharray: 1; stroke-linejoin: round; animation: wui-draw 0.9s var(--ease); }
+@keyframes wui-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.wui-sparkline .wui-sparkline-area { fill: var(--wui-purple-3); stroke: none; animation: wui-fade 0.9s; }

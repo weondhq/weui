@@ -1,0 +1,21 @@
+.wui-files { min-width: 0; color: var(--wui-text); font-size: 14px; line-height: 1.4; }
+.wui-files ul { margin: 0; padding: 0; list-style: none; }
+.wui-files ul ul { margin-left: 13px; padding-left: 9px; border-left: 1px solid var(--wui-line); }
+.wui-files :is(summary, button) { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 0 8px; border: 0; border-radius: min(var(--r), 10px); background: none; color: inherit; font: inherit; text-align: left; list-style: none; cursor: pointer; transition: background-color 0.12s; }
+.wui-files button { padding-left: 28px; }
+.wui-files summary::-webkit-details-marker { display: none; }
+.wui-files summary > svg:first-child { transition: rotate 0.2s var(--ease); }
+.wui-files [open] > summary > svg:first-child { rotate: 90deg; }
+.wui-files :is(summary, button) > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wui-files svg { flex: none; }
+.wui-files small { color: var(--wui-text-soft); font-size: 13px; }
+.wui-files :is(summary, button):hover { background: var(--wui-gray-2); }
+.wui-files [aria-current] { background: var(--wui-gray-3); font-weight: 520; }
+.wui-drop { position: relative; display: grid; justify-items: center; gap: 2px; padding: 40px 24px; border: 1.5px dashed var(--wui-gray-6); border-radius: var(--r-box); color: var(--wui-text); font-size: 15px; line-height: 1.5; text-align: center; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.wui-drop > input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.wui-drop > svg { margin-bottom: 10px; transition: translate 0.25s var(--ease); }
+.wui-drop strong { font-weight: 520; }
+.wui-drop > span { color: var(--wui-text-soft); font-size: 14px; }
+.wui-drop:is(:hover, [data-over]) { border-color: var(--wui-accent); background: var(--wui-purple-1); }
+.wui-drop:is(:hover, [data-over]) > svg { translate: 0 -4px; }
+.wui-drop:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }

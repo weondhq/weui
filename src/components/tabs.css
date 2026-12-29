@@ -1,0 +1,18 @@
+.wui-tabs { min-width: 0; color: var(--wui-text); }
+.wui-tabs > [role='tablist'] { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; }
+.wui-tabs > [role='tablist'] > button { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border: 0; border-radius: var(--r-in); background: none; color: var(--wui-text-soft); font-family: inherit; font-size: 15px; font-weight: 500; line-height: 1; cursor: pointer; transition: color 0.15s; }
+.wui-tabs > [role='tablist'] > button:hover, .wui-tabs > [role='tablist'] > [aria-selected='true'] { color: var(--wui-text); }
+.wui-tabs > [role='tablist'] > button:focus-visible { outline-offset: -2px; }
+.wui-tabs > [role='tablist'] > :disabled { opacity: 0.5; cursor: not-allowed; }
+.wui-tabs > [data-slides]::before { content: ''; position: absolute; top: 0; left: 0; width: var(--w); height: var(--h); border-radius: var(--r-in); translate: var(--x) var(--y); transition: translate 0.28s var(--ease), width 0.28s var(--ease); }
+.wui-tabs[data-kind='line'] > [role='tablist'] { gap: 24px; border-bottom: 1px solid var(--wui-line); }
+.wui-tabs[data-kind='line'] > [role='tablist'] > button { height: 44px; padding: 0; border-radius: 0; }
+.wui-tabs[data-kind='line'] > [data-slides]::before { top: auto; bottom: 0; height: 2px; border-radius: var(--r-mark) var(--r-mark) 0 0; background: var(--wui-accent); translate: var(--x) 0; }
+.wui-tabs[data-kind='box'] > [role='tablist'] { width: fit-content; max-width: 100%; padding: 3px; border-radius: var(--r); background: var(--wui-gray-3); }
+.wui-tabs[data-kind='box'] > [data-slides]::before { background: var(--wui-page); box-shadow: 0 0 0 1px var(--wui-line); }
+.wui-tabs[data-kind='pills'] > [role='tablist'] { gap: 4px; }
+.wui-tabs[data-kind='pills'] > [role='tablist'] > button { border-radius: var(--r); }
+.wui-tabs[data-kind='pills'] > [data-slides]::before { border-radius: var(--r); background: var(--wui-solid); }
+.wui-tabs[data-kind='pills'] > [data-slides] > [aria-selected='true'] { color: var(--wui-on-solid); }
+.wui-tabs > [role='tabpanel'] { padding-top: 20px; font-size: 15px; line-height: 1.55; animation: wui-panel 0.25s var(--ease); }
+@keyframes wui-panel { from { opacity: 0; translate: 0 4px; } }

@@ -1,0 +1,21 @@
+.wui-badge { display: inline-flex; flex: none; align-items: center; gap: 5px; height: 22px; padding: 0 7px; border: 1px solid transparent; border-radius: min(var(--r), 11px); font-size: 13px; font-weight: 520; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.wui-badge svg { width: 13px; height: 13px; }
+.wui-badge > i { width: 6px; height: 6px; border-radius: var(--r-mark); background: currentColor; }
+.wui-badge[data-color='gray'] { background: var(--wui-gray-3); color: var(--wui-gray-9); }
+.wui-badge[data-color='gray'][data-kind='solid'] { background: var(--wui-gray-7); color: #fff; }
+.wui-badge[data-color='gray'][data-kind='line'] { border-color: var(--wui-gray-5); background: none; }
+.wui-badge[data-color='purple'] { background: var(--wui-purple-3); color: var(--wui-purple-9); }
+.wui-badge[data-color='purple'][data-kind='solid'] { background: var(--wui-purple-7); color: #fff; }
+.wui-badge[data-color='purple'][data-kind='line'] { border-color: var(--wui-purple-5); background: none; }
+.wui-badge[data-color='sky'] { background: var(--wui-sky-3); color: var(--wui-sky-9); }
+.wui-badge[data-color='sky'][data-kind='solid'] { background: var(--wui-sky-7); color: #fff; }
+.wui-badge[data-color='sky'][data-kind='line'] { border-color: var(--wui-sky-5); background: none; }
+.wui-badge[data-color='green'] { background: var(--wui-green-3); color: var(--wui-green-9); }
+.wui-badge[data-color='green'][data-kind='solid'] { background: var(--wui-green-7); color: #fff; }
+.wui-badge[data-color='green'][data-kind='line'] { border-color: var(--wui-green-5); background: none; }
+.wui-badge[data-color='amber'] { background: var(--wui-amber-3); color: var(--wui-amber-9); }
+.wui-badge[data-color='amber'][data-kind='solid'] { background: var(--wui-amber-7); color: #010101; }
+.wui-badge[data-color='amber'][data-kind='line'] { border-color: var(--wui-amber-5); background: none; }
+.wui-badge[data-color='red'] { background: var(--wui-red-3); color: var(--wui-red-9); }
+.wui-badge[data-color='red'][data-kind='solid'] { background: var(--wui-red-7); color: #fff; }
+.wui-badge[data-color='red'][data-kind='line'] { border-color: var(--wui-red-5); background: none; }

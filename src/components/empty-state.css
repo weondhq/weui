@@ -1,0 +1,5 @@
+.wui-empty { display: grid; justify-items: center; padding: 56px 24px; border: 1px dashed var(--wui-gray-5); border-radius: var(--r-box); color: var(--wui-text); font-size: 15px; line-height: 1.5; text-align: center; }
+.wui-empty > span { display: grid; margin-bottom: 14px; }
+.wui-empty strong { font-size: 17px; font-weight: 520; }
+.wui-empty p { max-width: 34em; margin: 4px 0 0; color: var(--wui-text-soft); text-wrap: balance; }
+.wui-empty > :is(a, button) { margin-top: 20px; }

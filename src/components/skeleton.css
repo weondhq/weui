@@ -1,0 +1,2 @@
+.wui-skeleton { display: block; max-width: 100%; border-radius: min(var(--r), 8px); background: var(--wui-gray-3); animation: wui-skeleton 1.6s ease-in-out infinite alternate; }
+@keyframes wui-skeleton { to { opacity: 0.45; } }

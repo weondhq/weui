@@ -1,0 +1,3 @@
+.wui-tooltip-root { display: inline-flex; }
+.wui-tooltip { position: fixed; inset: auto; max-width: min(260px, calc(100vw - 16px)); margin: 0; padding: 6px 10px; border: 0; border-radius: min(var(--r), 8px); background: var(--wui-solid); color: var(--wui-on-solid); font-size: 13px; font-weight: 480; line-height: 1.4; letter-spacing: 0; text-align: center; white-space: normal; pointer-events: none; animation: wui-tooltip 0.14s; }
+@keyframes wui-tooltip { from { opacity: 0; } }
