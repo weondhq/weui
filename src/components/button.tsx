@@ -81,7 +81,7 @@ export function IconButton({ label, icon, variant = 'ghost', size = 'medium', cl
 export interface ButtonGroupProps extends ComponentProps<'div'> {
   /** What the buttons have in common. Only for screen readers. */
   label: string;
-  /** `Button`, `IconButton` or `Menu` elements of the same size. */
+  /** `Button`, `IconButton` or `DropdownMenu` elements of the same size. */
   children: ReactNode;
 }
 

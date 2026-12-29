@@ -156,7 +156,7 @@ export function DropdownMenu({ trigger, label, items, align = 'start' }: Dropdow
 export interface ContextMenuProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** What the menu is for. Only for screen readers. */
   label: string;
-  /** The same as for `Menu`. */
+  /** The same as for `DropdownMenu`. */
   items: readonly MenuEntry[];
   /** The area that has the menu. */
   children: ReactNode;
