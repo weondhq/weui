@@ -10,22 +10,24 @@ export function StepMark({ state, children }: { state: StepState; children?: Rea
   const names = { done: 'Done', running: 'Running', failed: 'Failed', waiting: 'Not started' };
   return (
     <span className="wui-step-mark" data-state={state} role="img" aria-label={names[state]}>
-      {state === 'done' ? <CheckIcon size={18} /> : state === 'failed' ? <CloseIcon size={18} /> : state === 'running' ? <Spinner kind="ring" size={15} label="" /> : children}
+      {state === 'done' ? <CheckIcon size={18} /> : state === 'failed' ? <CloseIcon size={18} /> : state === 'running' ? <Spinner variant="ring" size={15} label="" /> : children}
     </span>
   );
 }
 
-export interface StepsProps extends Omit<ComponentProps<'ol'>, 'children'> {
+export interface StepperProps extends Omit<ComponentProps<'ol'>, 'children'> {
   /** `title` and `state` of every step, and if needed `text`. */
   items: readonly { title: ReactNode; text?: ReactNode; state: StepState }[];
   /** Side by side, or one below the other. @default 'row' */
   direction?: 'row' | 'column';
+  /** The look: plain marks, marks in a frame, or one bar per step. @default 'marks' */
+  variant?: 'marks' | 'numbered' | 'bar';
 }
 
 /** Where somebody stands in something with several parts. */
-export function Steps({ items, direction = 'row', className, ...props }: StepsProps) {
+export function Stepper({ items, direction = 'row', variant = 'marks', className, ...props }: StepperProps) {
   return (
-    <ol className={cx('wui-steps', className)} data-direction={direction} {...props}>
+    <ol className={cx('wui-stepper', className)} data-direction={direction} data-variant={variant} {...props}>
       {items.map(({ title, text, state }, index) => (
         <li key={index} data-state={state} aria-current={state === 'running' ? 'step' : undefined}>
           <StepMark state={state}>{index + 1}</StepMark>

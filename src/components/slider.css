@@ -10,4 +10,12 @@
 .wui-slider input:active::-moz-range-thumb { scale: 1.15; }
 .wui-slider > span:has(:disabled) { opacity: 0.5; }
 .wui-slider input:disabled { cursor: not-allowed; }
-.wui-slider > output { min-width: 3.2em; color: var(--wui-text-soft); font-variant-numeric: tabular-nums; text-align: right; }
+.wui-slider > output { min-width: 3.2em; color: var(--wui-text-soft); text-align: right; }
+.wui-slider[data-variant='blocks'] > span { height: 28px; }
+.wui-slider[data-variant='blocks'] > span > i { display: flex; align-items: center; gap: 3px; height: 28px; padding: 0; background: none; }
+.wui-slider[data-variant='blocks'] > span > i::before { display: none; }
+.wui-slider b { flex: 1; height: 14px; border-radius: min(var(--r), 3px); background: var(--wui-gray-4); transition: height 0.2s var(--ease), background-color 0.15s; }
+.wui-slider b[data-on] { height: 22px; background: var(--wui-accent); }
+.wui-slider[data-variant='blocks'] input { height: 28px; }
+.wui-slider[data-variant='blocks'] input::-webkit-slider-thumb { opacity: 0; }
+.wui-slider[data-variant='blocks'] input::-moz-range-thumb { opacity: 0; }

@@ -13,9 +13,9 @@ export interface MenuItem {
   href?: string;
   onSelect?: () => void;
   /** Shows a check. For menus that choose one of several values. */
-  isChecked?: boolean;
+  checked?: boolean;
   /** Red, for what deletes something. */
-  isDangerous?: boolean;
+  danger?: boolean;
   disabled?: boolean;
 }
 
@@ -78,13 +78,13 @@ function MenuList({ id, label, items, align, anchor, startAt, owner, onClose }: 
             {item.icon}
             <span>{item.label}</span>
             {item.hint && <small>{item.hint}</small>}
-            {item.isChecked && <CheckIcon size={14} className="wui-menu-check" />}
+            {item.checked && <CheckIcon size={14} className="wui-menu-check" />}
           </>
         );
         const shared = {
           tabIndex: -1,
-          'data-danger': item.isDangerous || undefined,
-          ...(item.isChecked === undefined ? { role: 'menuitem' } : { role: 'menuitemradio', 'aria-checked': item.isChecked }),
+          'data-danger': item.danger || undefined,
+          ...(item.checked === undefined ? { role: 'menuitem' } : { role: 'menuitemradio', 'aria-checked': item.checked }),
           onClick: () => {
             onClose(true);
             item.onSelect?.();
@@ -98,34 +98,34 @@ function MenuList({ id, label, items, align, anchor, startAt, owner, onClose }: 
   );
 }
 
-export interface MenuProps {
+export interface DropdownMenuProps {
   /** The button that opens the menu, such as `Button` or `IconButton`. */
   trigger: ReactElement<ComponentProps<'button'>>;
   /** What the menu is for. Only for screen readers. */
   label: string;
-  /** `label` and `onSelect` or `href`, and if needed `icon`, `hint`, `isChecked`, `isDangerous` and `disabled`. `'line'` draws a line. */
+  /** `label` and `onSelect` or `href`, and if needed `icon`, `hint`, `checked`, `danger` and `disabled`. `'line'` draws a line. */
   items: readonly MenuEntry[];
   /** The edge of the button that the menu lines up with. @default 'start' */
   align?: 'start' | 'end';
 }
 
 /** Actions behind a button. Arrow keys, Home, End and the first letters work. */
-export function Menu({ trigger, label, items, align = 'start' }: MenuProps) {
+export function DropdownMenu({ trigger, label, items, align = 'start' }: DropdownMenuProps) {
   const id = useId();
   const root = useRef<HTMLSpanElement>(null);
   const [startAt, setStartAt] = useState<'first' | 'last' | 'list' | null>(null);
-  const isOpen = startAt !== null;
+  const open = startAt !== null;
   const button = () => root.current?.querySelector('button') ?? undefined;
   return (
     <span className={cx('wui-menu-root')} ref={root}>
       {cloneElement(trigger, {
         'aria-haspopup': 'menu',
-        'aria-expanded': isOpen,
-        'aria-controls': isOpen ? id : undefined,
+        'aria-expanded': open,
+        'aria-controls': open ? id : undefined,
         onClick: (event) => {
           trigger.props.onClick?.(event);
           // A click made with the keyboard has no detail.
-          setStartAt(isOpen ? null : event.detail === 0 ? 'first' : 'list');
+          setStartAt(open ? null : event.detail === 0 ? 'first' : 'list');
         },
         onKeyDown: (event) => {
           trigger.props.onKeyDown?.(event);

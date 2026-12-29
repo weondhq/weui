@@ -2,12 +2,13 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cx } from './cx.js';
 import { Spinner } from './spinner.js';
 
-export type ButtonKind = 'solid' | 'accent' | 'soft' | 'line' | 'raised' | 'quiet' | 'danger';
+export type ButtonVariant = 'primary' | 'accent' | 'soft' | 'outline' | 'raised' | 'ghost' | 'danger';
+export type ButtonEffect = 'roll' | 'fill' | 'pixels';
 export type ControlSize = 'small' | 'medium' | 'large';
 
 export interface ButtonProps extends ComponentProps<'button'> {
-  /** How much weight the button has. One solid or accent button per view is enough. @default 'solid' */
-  kind?: ButtonKind;
+  /** How much weight the button has. One primary or accent button per view is enough. @default 'primary' */
+  variant?: ButtonVariant;
   /** 32, 40 or 48 pixels high. @default 'medium' */
   size?: ControlSize;
   /** Stands before the label. */
@@ -15,23 +16,29 @@ export interface ButtonProps extends ComponentProps<'button'> {
   /** Stands after the label. */
   iconAfter?: ReactNode;
   /** Shows a spinner in place of the icon and ignores presses. The label stays readable. @default false */
-  isLoading?: boolean;
+  loading?: boolean;
+  /** What happens under the pointer: the label rolls, a second color fills the button, or small squares do. */
+  effect?: ButtonEffect;
 }
 
+/** Squares that light up in an order that looks like chance and is always the same. */
+const Pixels = () => <span className="wui-button-pixels" aria-hidden="true">{Array.from({ length: 48 }, (_, index) => <i key={index} style={{ transitionDelay: `${(index * 37) % 260}ms` }} />)}</span>;
+
 /** Starts an action. */
-export function Button({ kind = 'solid', size = 'medium', icon, iconAfter, isLoading = false, disabled, className, children, type = 'button', ...props }: ButtonProps) {
+export function Button({ variant = 'primary', size = 'medium', icon, iconAfter, loading = false, effect, disabled, className, children, type = 'button', ...props }: ButtonProps) {
   return (
-    <button type={type} className={cx('wui-button', className)} data-kind={kind} data-size={size} disabled={disabled || isLoading} aria-busy={isLoading || undefined} {...props}>
-      {isLoading ? <Spinner size={14} label="" /> : icon}
-      {children}
+    <button type={type} className={cx('wui-button', className)} data-variant={variant} data-size={size} data-effect={effect} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+      {effect === 'pixels' && <Pixels />}
+      {loading ? <Spinner size={14} label="" /> : icon}
+      {effect === 'roll' ? <span className="wui-button-roll"><span>{children}</span><span aria-hidden="true">{children}</span></span> : effect ? <span className="wui-button-label">{children}</span> : children}
       {iconAfter}
     </button>
   );
 }
 
 export interface ButtonLinkProps extends ComponentProps<'a'> {
-  /** The same as for `Button`. @default 'solid' */
-  kind?: ButtonKind;
+  /** The same as for `Button`. @default 'primary' */
+  variant?: ButtonVariant;
   /** 32, 40 or 48 pixels high. @default 'medium' */
   size?: ControlSize;
   /** Stands before the label. */
@@ -41,9 +48,9 @@ export interface ButtonLinkProps extends ComponentProps<'a'> {
 }
 
 /** Leads to another page and looks like a button. */
-export function ButtonLink({ kind = 'solid', size = 'medium', icon, iconAfter, className, children, ...props }: ButtonLinkProps) {
+export function ButtonLink({ variant = 'primary', size = 'medium', icon, iconAfter, className, children, ...props }: ButtonLinkProps) {
   return (
-    <a className={cx('wui-button', className)} data-kind={kind} data-size={size} {...props}>
+    <a className={cx('wui-button', className)} data-variant={variant} data-size={size} {...props}>
       {icon}
       {children}
       {iconAfter}
@@ -56,16 +63,16 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'aria-la
   label: string;
   /** The icon. */
   icon: ReactNode;
-  /** The same as for `Button`. @default 'quiet' */
-  kind?: ButtonKind;
+  /** The same as for `Button`. @default 'ghost' */
+  variant?: ButtonVariant;
   /** 32, 40 or 48 pixels wide and high. @default 'medium' */
   size?: ControlSize;
 }
 
 /** A square button that has only an icon. */
-export function IconButton({ label, icon, kind = 'quiet', size = 'medium', className, type = 'button', ...props }: IconButtonProps) {
+export function IconButton({ label, icon, variant = 'ghost', size = 'medium', className, type = 'button', ...props }: IconButtonProps) {
   return (
-    <button type={type} className={cx('wui-button', 'wui-button--icon', className)} data-kind={kind} data-size={size} aria-label={label} title={label} {...props}>
+    <button type={type} className={cx('wui-button', 'wui-button--icon', className)} data-variant={variant} data-size={size} aria-label={label} title={label} {...props}>
       {icon}
     </button>
   );

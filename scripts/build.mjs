@@ -7,10 +7,12 @@ import ts from 'typescript';
 const root = path.resolve(import.meta.dirname, '..');
 const at = (...parts) => path.join(root, ...parts);
 
-fs.rmSync(at('dist'), { recursive: true, force: true });
-execFileSync(process.execPath, [at('node_modules/typescript/bin/tsc'), '-p', root], { stdio: 'inherit' });
+// Built beside dist and then moved over it, so that a dev server that reads dist never finds a file missing.
+const made = at('node_modules/.build');
+fs.rmSync(made, { recursive: true, force: true });
+execFileSync(process.execPath, [at('node_modules/typescript/bin/tsc'), '-p', root, '--outDir', made], { stdio: 'inherit' });
 
-const { SCALES, TOKENS } = await import(at('dist/colors/scales.js'));
+const { SCALES, TOKENS } = await import(path.join(made, 'colors/scales.js'));
 const themed = (light, dark) => `light-dark(${light}, ${dark})`;
 const variables = [
   ...Object.entries(SCALES).flatMap(([name, { light, dark }]) => light.map((value, i) => [`${name}-${i + 1}`, themed(value, dark[i])])),
@@ -25,8 +27,8 @@ ${variables.map(([name, value]) => `  --wui-${name}: ${value};`).join('\n')}
 }
 `;
 const parts = fs.readdirSync(at('src/components')).filter((name) => name.endsWith('.css')).sort((a, b) => (a === 'base.css' ? -1 : b === 'base.css' ? 1 : a.localeCompare(b)));
-fs.writeFileSync(at('dist/colors.css'), colors);
-fs.writeFileSync(at('dist/styles.css'), [colors, ...parts.map((name) => fs.readFileSync(at('src/components', name), 'utf8'))].join('\n'));
+fs.writeFileSync(path.join(made, 'colors.css'), colors);
+fs.writeFileSync(path.join(made, 'styles.css'), [colors, ...parts.map((name) => fs.readFileSync(at('src/components', name), 'utf8'))].join('\n'));
 
 /** Reads the properties from the types, so that the documentation cannot say something else than the code. */
 function properties() {
@@ -68,4 +70,14 @@ function properties() {
   }
   return result;
 }
-fs.writeFileSync(at('dist/props.json'), JSON.stringify(properties(), null, 1) + '\n');
+fs.writeFileSync(path.join(made, 'props.json'), JSON.stringify(properties(), null, 1) + '\n');
+
+const filesIn = (folder) => (fs.existsSync(folder) ? fs.readdirSync(folder, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile()).map((entry) => path.relative(folder, path.join(entry.parentPath, entry.name))) : []);
+const next = filesIn(made);
+for (const name of next) {
+  const [from, to] = [path.join(made, name), at('dist', name)];
+  if (fs.existsSync(to) && fs.readFileSync(to).equals(fs.readFileSync(from))) continue;
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.renameSync(from, to);
+}
+for (const name of filesIn(at('dist'))) if (!next.includes(name)) fs.rmSync(at('dist', name));

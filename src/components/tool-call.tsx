@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { ChevronRightIcon, FileIcon, ShieldIcon, ToolIcon } from '../assets/icons.js';
 import { Button } from './button.js';
 import { cx } from './cx.js';
-import { StepMark, type StepState } from './steps.js';
+import { StepMark, type StepState } from './stepper.js';
 
 export interface ToolCallProps extends Omit<ComponentProps<'details'>, 'children'> {
   /** The tool, such as `read_file`. */
@@ -42,7 +42,7 @@ export function ToolCall({ name, target, state, duration, input, output, icon = 
   );
 }
 
-export interface ApprovalProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
+export interface ToolApprovalProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
   /** What the agent wants to do, as a question. */
   title: ReactNode;
   /** What it means, and what it could change. */
@@ -60,9 +60,9 @@ export interface ApprovalProps extends Omit<ComponentProps<'section'>, 'title' |
 }
 
 /** An agent asks before it does something that matters. */
-export function Approval({ title, text, command, onAllow, onDeny, onAlways, answer, className, ...props }: ApprovalProps) {
+export function ToolApproval({ title, text, command, onAllow, onDeny, onAlways, answer, className, ...props }: ToolApprovalProps) {
   return (
-    <section className={cx('wui-approval', className)} data-answer={answer} {...props}>
+    <section className={cx('wui-tool-approval', className)} data-answer={answer} {...props}>
       <header><ShieldIcon size={18} /><strong>{title}</strong></header>
       {text && <p>{text}</p>}
       {command && <pre tabIndex={0}><code>{command}</code></pre>}
@@ -70,8 +70,8 @@ export function Approval({ title, text, command, onAllow, onDeny, onAlways, answ
         {answer ? <span role="status">{answer === 'allowed' ? 'You allowed this.' : 'You said no.'}</span> : (
           <>
             <Button size="small" onClick={onAllow}>Allow once</Button>
-            {onAlways && <Button size="small" kind="line" onClick={onAlways}>Always allow</Button>}
-            <Button size="small" kind="quiet" onClick={onDeny}>Deny</Button>
+            {onAlways && <Button size="small" variant="outline" onClick={onAlways}>Always allow</Button>}
+            <Button size="small" variant="ghost" onClick={onDeny}>Deny</Button>
           </>
         )}
       </footer>
@@ -79,7 +79,7 @@ export function Approval({ title, text, command, onAllow, onDeny, onAlways, answ
   );
 }
 
-export interface DiffProps extends Omit<ComponentProps<'details'>, 'children'> {
+export interface CodeDiffProps extends Omit<ComponentProps<'details'>, 'children'> {
   /** The path of the file. */
   file: string;
   /** Lines that begin with `+`, `-` or a space, as in the output of `git diff`. */
@@ -87,7 +87,7 @@ export interface DiffProps extends Omit<ComponentProps<'details'>, 'children'> {
 }
 
 /** What changed in a file. */
-export function Diff({ file, patch, className, ...props }: DiffProps) {
+export function CodeDiff({ file, patch, className, ...props }: CodeDiffProps) {
   const lines = patch.replace(/\n$/, '').split('\n').filter((line) => !/^(?:diff |index |--- |\+\+\+ )/.test(line));
   const count = (sign: string) => lines.filter((line) => line.startsWith(sign)).length;
   return (

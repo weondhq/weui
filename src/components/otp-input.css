@@ -1,0 +1,6 @@
+.wui-otp { position: relative; display: inline-flex; gap: 8px; color: var(--wui-text); }
+.wui-otp > input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: text; }
+.wui-otp > span { display: grid; place-items: center; width: 42px; height: 50px; border: 1px solid var(--wui-gray-6); border-radius: min(var(--r), 16px); background: var(--wui-page); font-size: 21px; font-weight: 500; line-height: 1; transition: border-color 0.15s; }
+.wui-otp > input:focus ~ [data-next] { outline: 2px solid var(--focus); outline-offset: -1px; }
+.wui-otp > input[aria-invalid='true'] ~ span { border-color: var(--wui-red-7); }
+.wui-otp > input:disabled ~ span { border-color: var(--wui-gray-5); background: var(--wui-gray-2); color: var(--wui-text-soft); }

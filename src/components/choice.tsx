@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { CheckIcon, CloseIcon } from '../assets/icons.js';
 import { cx } from './cx.js';
 import { useSlide } from './use-slide.js';
 
@@ -8,19 +9,21 @@ export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type' | 's
   label: ReactNode;
   /** One sentence below the label. */
   hint?: ReactNode;
+  /** The look: a box with a text, or a card around both. @default 'default' */
+  variant?: 'default' | 'card';
   /** Some, but not all, of what belongs to it is chosen. @default false */
-  isMixed?: boolean;
+  indeterminate?: boolean;
 }
 
 /** Yes or no, or several of many. It counts when the form is sent. */
-export function Checkbox({ label, hint, isMixed = false, className, style, ...props }: CheckboxProps) {
+export function Checkbox({ label, hint, variant = 'default', indeterminate = false, className, style, ...props }: CheckboxProps) {
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
   useEffect(() => {
-    if (input.current) input.current.indeterminate = isMixed;
-  }, [isMixed]);
+    if (input.current) input.current.indeterminate = indeterminate;
+  }, [indeterminate]);
   return (
-    <label className={cx('wui-choice', className)} style={style}>
+    <label className={cx('wui-choice', className)} data-card={variant === 'card' || undefined} style={style}>
       <input ref={input} type="checkbox" className="wui-box" aria-describedby={hint ? id : undefined} {...props} />
       <span>{label}{hint && <small id={id}>{hint}</small>}</span>
     </label>
@@ -32,16 +35,19 @@ export interface SwitchProps extends Omit<ComponentProps<'input'>, 'type' | 'siz
   label: ReactNode;
   /** One sentence below the label. */
   hint?: ReactNode;
+  /** Shows a check or a cross on the switch, for people who do not see its color. @default false */
+  showIcons?: boolean;
   /** Puts the switch at the right end of the row, as in a list of settings. @default false */
-  isRow?: boolean;
+  labelFirst?: boolean;
 }
 
 /** Turns something on or off at once, without a button to save it. */
-export function Switch({ label, hint, isRow = false, className, style, ...props }: SwitchProps) {
+export function Switch({ label, hint, showIcons = false, labelFirst = false, className, style, ...props }: SwitchProps) {
   const id = useId();
+  const control = <input type="checkbox" role="switch" className="wui-switch" aria-describedby={hint ? id : undefined} {...props} />;
   return (
-    <label className={cx('wui-choice', isRow && 'wui-choice--row', className)} style={style}>
-      <input type="checkbox" role="switch" className="wui-switch" aria-describedby={hint ? id : undefined} {...props} />
+    <label className={cx('wui-choice', labelFirst && 'wui-choice--row', className)} style={style}>
+      {showIcons ? <span className="wui-switch-icons">{control}<CloseIcon strokeWidth={2.6} /><CheckIcon strokeWidth={2.6} /></span> : control}
       <span>{label}{hint && <small id={id}>{hint}</small>}</span>
     </label>
   );
@@ -67,16 +73,16 @@ export interface RadioGroupProps<T extends string = string> {
   onChange?: (value: T) => void;
   /** Name in the form. */
   name?: string;
-  /** Tiles give every option a frame, side by side where there is room. @default 'list' */
-  kind?: 'list' | 'tiles';
+  /** Cards give every option a frame, chips take the least room. @default 'list' */
+  variant?: 'list' | 'cards' | 'chips';
   className?: string;
 }
 
 /** One of a few options that should all be seen. */
-export function RadioGroup<T extends string>({ label, options, value, defaultValue, onChange, name, kind = 'list', className }: RadioGroupProps<T>) {
+export function RadioGroup<T extends string>({ label, options, value, defaultValue, onChange, name, variant = 'list', className }: RadioGroupProps<T>) {
   const id = useId();
   return (
-    <fieldset className={cx('wui-radios', className)} data-kind={kind}>
+    <fieldset className={cx('wui-radios', className)} data-variant={variant}>
       <legend>{label}</legend>
       <div>
         {options.map((option) => (

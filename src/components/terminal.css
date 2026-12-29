@@ -1,0 +1,24 @@
+.wui-terminal { width: 100%; min-width: 0; overflow: clip; border: 1px solid color-mix(in srgb, var(--front) 18%, var(--back)); border-radius: min(var(--r), 14px); background: var(--back); color: var(--front); font-family: var(--wui-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace); font-size: 14px; line-height: 1.65; }
+.wui-terminal > header { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 6px 0 16px; border-bottom: 1px solid color-mix(in srgb, var(--front) 14%, var(--back)); }
+.wui-terminal > header > strong { flex: 1; min-width: 0; overflow: hidden; color: color-mix(in srgb, var(--front) 70%, var(--back)); font-size: 13px; font-weight: 450; text-overflow: ellipsis; white-space: nowrap; }
+.wui-terminal > header > span { display: flex; gap: 7px; }
+.wui-terminal > header > span > i { width: 11px; height: 11px; border-radius: var(--r-mark); background: var(--red); }
+.wui-terminal > header > span > i:nth-child(2) { background: var(--yellow); }
+.wui-terminal > header > span > i:nth-child(3) { background: var(--green); }
+.wui-terminal > header .wui-button { color: inherit; }
+.wui-terminal > header .wui-button:hover:enabled { background: color-mix(in srgb, var(--front) 12%, var(--back)); }
+.wui-terminal > div { padding: 14px 16px 18px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--front) 25%, var(--back)) transparent; cursor: text; }
+.wui-terminal p { margin: 0; min-height: 1.65em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wui-terminal p > b { margin-right: 1ch; color: var(--magenta); font-weight: 500; user-select: none; }
+.wui-terminal p > button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.wui-terminal p > button:hover:enabled { text-decoration: underline; text-underline-offset: 3px; }
+.wui-terminal [data-tone='quiet'] { color: var(--bright-black); }
+.wui-terminal [data-tone='good'] { color: var(--green); }
+.wui-terminal [data-tone='bad'] { color: var(--red); }
+.wui-terminal [data-tone='warning'] { color: var(--yellow); }
+.wui-terminal [data-tone='info'] { color: var(--blue); }
+.wui-terminal [data-tone='accent'] { color: var(--magenta); }
+.wui-terminal .wui-terminal-line { position: relative; }
+.wui-terminal .wui-terminal-line[hidden] { display: none; }
+.wui-terminal-line > span > i { display: inline-block; width: 1ch; height: 1.15em; margin-left: 1px; background: var(--cursor); vertical-align: -0.22em; animation: wui-blink 1s steps(2, jump-none) infinite; }
+.wui-terminal-line > input { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; outline: 0; background: none; color: transparent; font: inherit; }

@@ -18,8 +18,8 @@ export function Tooltip({ text, children, side = 'above' }: TooltipProps) {
   const root = useRef<HTMLSpanElement>(null);
   const tip = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const [isOpen, setIsOpen] = useState(false);
-  useFloating(tip, isOpen, () => root.current?.firstElementChild?.getBoundingClientRect(), 'center', side);
+  const [open, setIsOpen] = useState(false);
+  useFloating(tip, open, () => root.current?.firstElementChild?.getBoundingClientRect(), 'center', side);
 
   const show = (delay: number) => {
     clearTimeout(timer.current);
@@ -42,8 +42,8 @@ export function Tooltip({ text, children, side = 'above' }: TooltipProps) {
       onBlur={hide}
       onKeyDown={(event) => { if (event.key === 'Escape') hide(); }}
     >
-      {cloneElement(children, { 'aria-describedby': isOpen ? id : undefined })}
-      {isOpen && <span ref={tip} id={id} popover="manual" role="tooltip" className={cx('wui-tooltip')}>{text}</span>}
+      {cloneElement(children, { 'aria-describedby': open ? id : undefined })}
+      {open && <span ref={tip} id={id} popover="manual" role="tooltip" className={cx('wui-tooltip')}>{text}</span>}
     </span>
   );
 }

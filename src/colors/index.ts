@@ -1,6 +1,7 @@
+export { TERMINAL_THEMES, type TerminalTheme } from './terminal.js';
 import { COLOR_NAMES, COLOR_STEPS, SCALES, TOKENS, type ColorName, type Scale, type TokenName } from './scales.js';
 
-export { COLOR_NAMES, COLOR_STEPS, type ColorName, type ColorStep, type Scale, type TokenName } from './scales.js';
+export { COLOR_NAMES, COLOR_STEPS, LIGHT_SOLIDS, type ColorName, type ColorStep, type Scale, type TokenName } from './scales.js';
 
 const scale = (value: (step: number) => string) =>
   Object.fromEntries(COLOR_STEPS.map((step) => [step, value(step)])) as Scale;

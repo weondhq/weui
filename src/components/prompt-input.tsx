@@ -14,20 +14,20 @@ export interface PromptInputProps {
   /** Shows while the field is empty, and names it for screen readers. @default 'Ask anything' */
   placeholder?: string;
   /** An answer is on its way. The button to send becomes one to stop. @default false */
-  isRunning?: boolean;
+  running?: boolean;
   /** Stops the answer. */
   onStop?: () => void;
   /** Stands above the text, such as attached files. */
   children?: ReactNode;
   /** Stands at the lower left, such as buttons to attach a file or to choose a model. */
   tools?: ReactNode;
-  /** The look: a frame, a tinted area, or a frame with a lower edge. @default 'line' */
-  kind?: 'line' | 'soft' | 'raised';
+  /** The look: a frame, a tinted area, or a frame with a lower edge. @default 'outline' */
+  variant?: 'outline' | 'filled' | 'raised';
   className?: string;
 }
 
 /** Where somebody writes to an assistant. It grows with the text. */
-export function PromptInput({ onSubmit, value, onChange, placeholder = 'Ask anything', isRunning = false, onStop, children, tools, kind = 'line', className }: PromptInputProps) {
+export function PromptInput({ onSubmit, value, onChange, placeholder = 'Ask anything', running = false, onStop, children, tools, variant = 'outline', className }: PromptInputProps) {
   const [own, setOwn] = useState('');
   const field = useRef<HTMLTextAreaElement>(null);
   const text = value ?? own;
@@ -36,14 +36,14 @@ export function PromptInput({ onSubmit, value, onChange, placeholder = 'Ask anyt
     onChange?.(next);
   };
   const send = () => {
-    if (isRunning || !text.trim()) return;
+    if (running || !text.trim()) return;
     onSubmit(text.trim());
     change('');
   };
   return (
     <form
       className={cx('wui-prompt', className)}
-      data-kind={kind}
+      data-variant={variant}
       onSubmit={(event) => { event.preventDefault(); send(); }}
       // The whole box is the field.
       onClick={(event) => { if (event.target === event.currentTarget) field.current?.focus(); }}
@@ -64,9 +64,9 @@ export function PromptInput({ onSubmit, value, onChange, placeholder = 'Ask anyt
       />
       <div className="wui-prompt-tools">
         {tools}
-        {isRunning && onStop
-          ? <IconButton key="stop" label="Stop" kind="solid" size="small" icon={<StopIcon size={14} />} onClick={onStop} />
-          : <IconButton key="send" label="Send" kind="solid" size="small" type="submit" icon={<ArrowUpIcon />} disabled={isRunning || !text.trim()} />}
+        {running && onStop
+          ? <IconButton key="stop" label="Stop" variant="primary" size="small" icon={<StopIcon size={14} />} onClick={onStop} />
+          : <IconButton key="send" label="Send" variant="primary" size="small" type="submit" icon={<ArrowUpIcon />} disabled={running || !text.trim()} />}
       </div>
     </form>
   );

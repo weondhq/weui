@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { COLOR_NAMES, COLOR_STEPS, colors, palette, tokens } from '@weond/ui/colors';
+import { COLOR_NAMES, COLOR_STEPS, LIGHT_SOLIDS, colors, palette, tokens } from '@weond/ui/colors';
 import { tokenize } from '../dist/components/highlight.js';
 
 const light = (hex) => {
@@ -23,7 +23,7 @@ test('text can be read on every background', () => {
         enough(scale[10], back, 7, 'text');
       }
       enough(scale[6], page, 3, 'a line that has to be seen');
-      for (const solid of [scale[7], scale[8]]) enough(name === 'amber' ? '#010101' : '#ffffff', solid, 4.5, 'text on a solid area');
+      for (const solid of [scale[7], scale[8]]) enough(LIGHT_SOLIDS.includes(name) ? '#010101' : '#ffffff', solid, 4.5, 'text on a solid area');
     }
   }
 });

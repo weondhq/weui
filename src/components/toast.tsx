@@ -64,7 +64,7 @@ function Toast({ entry }: { entry: Entry }) {
       <div>
         <strong>{title}</strong>
         {detail && <p>{detail}</p>}
-        {action && <Button kind="line" size="small" onClick={() => { close(); action.onSelect(); }}>{action.label}</Button>}
+        {action && <Button variant="outline" size="small" onClick={() => { close(); action.onSelect(); }}>{action.label}</Button>}
       </div>
       <IconButton label="Close" size="small" icon={<CloseIcon size={14} />} onClick={close} />
     </div>

@@ -1,0 +1,10 @@
+/* Areas that a canvas fills. What lies on top is a normal child. */
+.wui-surface { position: relative; isolation: isolate; overflow: clip; border-radius: var(--r-box); }
+.wui-surface > canvas { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.wui-dots > canvas { image-rendering: auto; }
+.wui-dots > span:has(> i:nth-child(5):last-child) { position: absolute; width: 0; height: 0; overflow: hidden; }
+.wui-dots > span > i { background: light-dark(#b9bfd6, #4b4d63); }
+.wui-dots > span > i:nth-child(2) { background: light-dark(#8d9bff, #6f66ff); }
+.wui-dots > span > i:nth-child(3) { background: light-dark(#6d72ff, #7b74ff); }
+.wui-dots > span > i:nth-child(4) { background: light-dark(#4f46ff, #cbc8ff); }
+.wui-dots > span > i:nth-child(5) { background: light-dark(#0d1038, #ffffff); }

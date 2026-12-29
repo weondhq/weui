@@ -10,7 +10,7 @@ const OPTIONS = [
   { value: 'dark', label: <MoonIcon aria-label="Dark" /> },
 ] as const;
 
-export interface ThemeSwitchProps {
+export interface ThemeSwitcherProps {
   /** The theme, when you keep it yourself. Otherwise the switch sets `data-theme` on the page and remembers it. */
   value?: Theme;
   /** Gets the chosen theme. */
@@ -21,7 +21,7 @@ export interface ThemeSwitchProps {
 }
 
 /** Follows the device until somebody chooses light or dark. */
-export function ThemeSwitch({ value, onChange, storageKey = 'theme', className }: ThemeSwitchProps) {
+export function ThemeSwitcher({ value, onChange, storageKey = 'theme', className }: ThemeSwitcherProps) {
   const [own, setOwn] = useState<Theme>('system');
   useEffect(() => {
     if (value !== undefined) return;

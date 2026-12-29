@@ -8,26 +8,26 @@
 .wui-input[data-size='small'] { height: 32px; font-size: 14px; }
 .wui-input[data-size='large'] { height: 48px; font-size: 16px; }
 .wui-input:focus-within { outline: 2px solid var(--focus); outline-offset: -1px; }
-.wui-input[data-kind='soft'], .wui-textarea[data-kind='soft'] { border-color: transparent; background: var(--wui-gray-3); }
-.wui-input[data-kind='underline'], .wui-textarea[data-kind='underline'] { border-width: 0 0 1px; border-radius: 0; background: none; }
-.wui-input[data-kind='underline'] > :is(input, select):first-child { padding-left: 0; }
-.wui-input[data-kind='underline']:focus-within, .wui-textarea[data-kind='underline']:focus-visible { outline: 0; border-color: var(--focus); box-shadow: 0 1px var(--focus); }
+.wui-input[data-variant='filled'], .wui-textarea[data-variant='filled'] { border-color: transparent; background: var(--wui-gray-3); }
+.wui-input[data-variant='underline'], .wui-textarea[data-variant='underline'] { border-width: 0 0 1px; border-radius: 0; background: none; }
+.wui-input[data-variant='underline'] > :is(input, select):first-child { padding-left: 0; }
+.wui-input[data-variant='underline']:focus-within, .wui-textarea[data-variant='underline']:focus-visible { outline: 0; border-color: var(--focus); box-shadow: 0 1px var(--focus); }
 .wui-input:has([aria-invalid='true']) { border-color: var(--wui-red-7); }
 .wui-input:has(:disabled) { border-color: var(--wui-gray-5); background: var(--wui-gray-2); color: var(--wui-text-soft); }
-.wui-input > :is(input, select) { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 12px; border: 0; border-radius: 0; outline: 0; background: none; color: inherit; font: inherit; appearance: none; }
+.wui-input > :is(input, select) { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 var(--pad); border: 0; border-radius: 0; outline: 0; background: none; color: inherit; font: inherit; appearance: none; }
 .wui-input > input::placeholder, .wui-textarea::placeholder { color: var(--wui-text-soft); opacity: 1; }
 .wui-input > input::-webkit-search-cancel-button { display: none; }
-.wui-input-side { display: inline-flex; flex: none; align-items: center; padding-inline: 12px; color: var(--wui-text-soft); }
+.wui-input-side { display: inline-flex; flex: none; align-items: center; padding-inline: var(--pad); color: var(--wui-text-soft); }
 .wui-input-side:first-child { padding-right: 0; }
 .wui-input-side:last-child { padding-left: 0; }
 .wui-input > input:not(:first-child) { padding-left: 8px; }
 .wui-input > .wui-input-clear { display: grid; flex: none; place-items: center; width: 36px; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; color: var(--wui-text-soft); cursor: pointer; }
 .wui-input > .wui-input-clear:hover { color: var(--wui-text); }
-.wui-select > select { padding-right: 36px; cursor: pointer; }
+.wui-select > select { padding-right: calc(var(--pad) + 24px); cursor: pointer; }
 .wui-select > select option { background: var(--wui-page); color: var(--wui-text); }
-.wui-select > svg { position: absolute; right: 12px; color: var(--wui-text-soft); pointer-events: none; }
+.wui-select > svg { position: absolute; right: var(--pad); color: var(--wui-text-soft); pointer-events: none; }
 
-.wui-textarea { display: block; width: 100%; min-width: 0; margin: 0; padding: 10px 12px; border: 1px solid var(--wui-gray-6); border-radius: min(var(--r), 16px); background: var(--wui-page); color: var(--wui-text); font-family: inherit; font-size: 15px; line-height: 1.5; resize: vertical; }
+.wui-textarea { display: block; width: 100%; min-width: 0; margin: 0; padding: 10px var(--pad); border: 1px solid var(--wui-gray-6); border-radius: min(var(--r), 16px); background: var(--wui-page); color: var(--wui-text); font-family: inherit; font-size: 15px; line-height: 1.5; resize: vertical; }
 .wui-textarea:focus-visible { outline-offset: -1px; }
 .wui-textarea.is-growing { field-sizing: content; resize: none; }
 .wui-textarea[aria-invalid='true'] { border-color: var(--wui-red-7); }

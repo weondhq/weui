@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { cx } from './cx.js';
 import { useField } from './field.js';
 
-export interface CodeInputProps {
+export interface OTPInputProps {
   /** How many characters the code has. @default 6 */
   length?: number;
   /** The code, when you keep it yourself. */
@@ -22,12 +22,12 @@ export interface CodeInputProps {
 }
 
 /** A code from an email or an app. It is one field, so pasting and filling in from the phone work. */
-export function CodeInput({ length = 6, value, onChange, onComplete, label, characters = 'digits', disabled, className }: CodeInputProps) {
+export function OTPInput({ length = 6, value, onChange, onComplete, label, characters = 'digits', disabled, className }: OTPInputProps) {
   const [own, setOwn] = useState('');
   const code = value ?? own;
   const field = useField<{ id?: string; required?: boolean; 'aria-describedby'?: string; 'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling' }>({});
   return (
-    <span className={cx('wui-code-input', className)}>
+    <span className={cx('wui-otp', className)}>
       <input
         {...field}
         value={code}

@@ -1,9 +1,9 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { ChevronDownIcon } from '../assets/icons.js';
 import { cx } from './cx.js';
-import { StepMark, type StepState } from './steps.js';
+import { StepMark, type StepState } from './stepper.js';
 
-export interface AgentPlanProps extends Omit<ComponentProps<'details'>, 'title' | 'children'> {
+export interface TaskListProps extends Omit<ComponentProps<'details'>, 'title' | 'children'> {
   /** What the plan is for. @default 'Plan' */
   title?: ReactNode;
   /** `title` and `state` of every task, in their order. */
@@ -11,10 +11,10 @@ export interface AgentPlanProps extends Omit<ComponentProps<'details'>, 'title' 
 }
 
 /** What an agent has done, does now, and will do. */
-export function AgentPlan({ title = 'Plan', items, className, ...props }: AgentPlanProps) {
+export function TaskList({ title = 'Plan', items, className, ...props }: TaskListProps) {
   const done = items.filter(({ state }) => state === 'done').length;
   return (
-    <details className={cx('wui-plan', className)} open {...props}>
+    <details className={cx('wui-tasks', className)} open {...props}>
       <summary><strong>{title}</strong><span>{done} of {items.length} done</span><ChevronDownIcon size={14} /></summary>
       <ol>{items.map(({ title: task, state }, index) => <li key={index} data-state={state} aria-current={state === 'running' ? 'step' : undefined}><StepMark state={state} /><span>{task}</span></li>)}</ol>
     </details>
@@ -58,7 +58,7 @@ export function AgentCard({ name, task, state, note = WORDS[state], icon, facts,
   );
 }
 
-export interface VoiceProps extends Omit<ComponentProps<'span'>, 'children'> {
+export interface VoiceVisualizerProps extends Omit<ComponentProps<'span'>, 'children'> {
   /** Listening moves a little, speaking moves a lot. */
   state: 'idle' | 'listening' | 'speaking';
   /** Height in pixels. @default 32 */
@@ -66,7 +66,7 @@ export interface VoiceProps extends Omit<ComponentProps<'span'>, 'children'> {
 }
 
 /** Shows that a voice assistant listens or speaks. */
-export function Voice({ state, size = 32, className, style, ...props }: VoiceProps) {
+export function VoiceVisualizer({ state, size = 32, className, style, ...props }: VoiceVisualizerProps) {
   return (
     <span className={cx('wui-voice', className)} data-state={state} role="img" aria-label={{ idle: 'Microphone off', listening: 'Listening', speaking: 'Speaking' }[state]} style={{ height: size, ...style }} {...props}>
       {[0.4, 0.75, 1, 0.6, 0.9, 0.5, 0.7].map((part, index) => <i key={index} style={{ height: `${part * 100}%`, animationDelay: `${index * -170}ms` }} />)}

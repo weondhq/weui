@@ -1,0 +1,95 @@
+.wui-chart { min-width: 0; width: 100%; margin: 0; color: var(--wui-text); font-size: 13px; line-height: 1.4; }
+.wui-chart-legend { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 14px -8px; }
+.wui-chart-legend > button { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; border: 0; border-radius: min(var(--r), 10px); background: none; color: inherit; font: inherit; cursor: pointer; transition: opacity 0.15s, background-color 0.15s; }
+.wui-chart-legend > button:hover { background: var(--wui-gray-3); }
+.wui-chart-legend > [aria-pressed='false'] { opacity: 0.45; text-decoration: line-through; }
+.wui-chart-legend i, .wui-chart-tip i, .wui-donut li > i { flex: none; width: 9px; height: 9px; border-radius: var(--r-mark); background: var(--c7); }
+.wui-chart-frame { position: relative; touch-action: pan-y; }
+/* Out of the flow, so that the drawing never decides how wide its place is. */
+.wui-chart-frame > svg { position: absolute; inset: 0 auto auto 0; display: block; overflow: visible; }
+.wui-chart text { fill: var(--wui-text-soft); font-size: 12px; }
+.wui-chart-line line { stroke: var(--wui-line); stroke-dasharray: 2 4; }
+.wui-chart-area { fill: var(--c7); opacity: 0.14; animation: wui-fade 0.9s; transition: d 0.45s var(--ease); }
+.wui-chart-stroke { fill: none; stroke: var(--c7); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: wui-draw 1.1s var(--ease); transition: d 0.45s var(--ease); }
+.wui-chart [data-dashed] .wui-chart-stroke { stroke: var(--c6); stroke-width: 1.5; stroke-dasharray: 4 5; animation: wui-fade 0.9s; }
+@keyframes wui-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.wui-chart-cursor line { stroke: var(--wui-gray-6); }
+.wui-chart-cursor circle { fill: var(--c7); stroke: var(--wui-page); stroke-width: 2; }
+.wui-chart-dots circle { fill: var(--c7); opacity: 0.55; animation: wui-dot 0.35s var(--ease) backwards; transition: opacity 0.2s; }
+.wui-chart-dots [data-state='top'] { fill: var(--c9); opacity: 1; }
+.wui-chart-dots [data-state='near'] { opacity: 1; }
+.wui-chart-dots [data-state='empty'] { fill: var(--wui-gray-6); opacity: 0.35; }
+@keyframes wui-dot { from { opacity: 0; } }
+.wui-chart-tip { position: absolute; top: 8px; left: 0; z-index: 2; display: grid; gap: 4px; min-width: 150px; padding: 10px 12px; border: 1px solid var(--wui-gray-5); border-radius: min(var(--r), 12px); background: var(--wui-page); box-shadow: var(--shadow); opacity: 0; pointer-events: none; translate: clamp(0px, var(--x) + 14px + var(--side) * (100% + 28px), var(--wide) - 100%) 0; transition: translate 0.18s var(--ease), opacity 0.15s; }
+.wui-chart-tip[data-show] { opacity: 1; }
+.wui-chart-tip > strong { font-weight: 540; }
+.wui-chart-tip > span { display: flex; align-items: center; gap: 8px; color: var(--wui-text-soft); white-space: nowrap; }
+.wui-chart-tip b { margin-left: auto; padding-left: 14px; color: var(--wui-text); font-weight: 540; }
+.wui-chart-hit { fill: transparent; }
+.wui-chart-group { cursor: pointer; transition: opacity 0.2s; }
+.wui-chart [data-dim], .wui-donut [data-dim], .wui-bar-list [data-dim], .wui-funnel [data-dim] { opacity: 0.32; }
+.wui-chart-bar { rx: min(var(--r), 5px); fill: var(--c7); transform-box: fill-box; transform-origin: bottom; animation: wui-rise 0.6s var(--ease) backwards; transition: y 0.4s var(--ease), height 0.4s var(--ease), x 0.4s var(--ease), width 0.4s var(--ease); }
+@keyframes wui-rise { from { transform: scaleY(0); } }
+.wui-chart-blocks rect { rx: min(var(--r), 3px); fill: var(--c7); animation: wui-dot 0.2s backwards; }
+
+.wui-donut { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; min-width: 0; margin: 0; color: var(--wui-text); font-size: 14px; line-height: 1.4; }
+.wui-donut > div { position: relative; flex: none; }
+.wui-donut svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wui-donut path { fill: none; stroke: var(--c7); stroke-width: 20; stroke-dasharray: 1; animation: wui-draw 0.9s var(--ease) backwards; transition: stroke-width 0.25s var(--ease), opacity 0.2s; }
+.wui-donut path[data-on] { stroke-width: 27; }
+.wui-donut circle { fill: var(--c7); animation: wui-dot 0.3s backwards; transition: r 0.2s var(--ease), opacity 0.2s; }
+.wui-donut > div > span { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; color: var(--wui-text-soft); font-size: 13px; text-align: center; pointer-events: none; animation: wui-panel 0.22s var(--ease); }
+.wui-donut[data-variant='half'] > div > span { align-content: end; }
+.wui-donut > div b { color: var(--wui-text); font-size: 26px; font-weight: 480; line-height: 1.2; letter-spacing: -0.02em; }
+.wui-donut > ul { flex: 1; min-width: 170px; margin: 0; padding: 0; list-style: none; }
+.wui-donut li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--wui-line); transition: opacity 0.2s; }
+.wui-donut li:last-child { border-bottom: 0; }
+.wui-donut li > span { flex: 1; min-width: 0; color: var(--wui-text-soft); }
+.wui-donut li > b { font-weight: 520; }
+
+.wui-bar-list { display: grid; align-content: start; gap: 4px; width: 100%; min-width: 0; margin: 0; padding: 0; color: var(--wui-text); font-size: 14px; line-height: 1.4; list-style: none; }
+.wui-bar-list li { transition: opacity 0.2s; }
+.wui-bar-list li > * { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 5px 10px; border: 0; border-radius: min(var(--r), 10px); overflow: clip; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; }
+.wui-bar-list button { cursor: pointer; }
+.wui-bar-list li i { position: absolute; inset: 0 auto 0 0; z-index: -1; border-radius: inherit; background: var(--c3); transform-origin: left; animation: wui-widen 0.7s var(--ease) backwards; transition: width 0.5s var(--ease), background-color 0.15s; }
+@keyframes wui-widen { from { transform: scaleX(0); } }
+.wui-bar-list li > :is(a, button):hover i { background: var(--c4); }
+.wui-bar-list span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wui-bar-list small { color: var(--wui-text-soft); font-size: 13px; opacity: 0; transition: opacity 0.15s; }
+.wui-bar-list li:hover small { opacity: 1; }
+.wui-bar-list b { font-weight: 520; }
+
+.wui-funnel { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; width: 100%; min-width: 0; margin: 0; padding: 0; color: var(--wui-text); font-size: 14px; line-height: 1.4; list-style: none; }
+.wui-funnel li { display: grid; min-width: 0; transition: opacity 0.2s; }
+.wui-funnel li > :is(span, small) { overflow: hidden; color: var(--wui-text-soft); text-overflow: ellipsis; white-space: nowrap; }
+.wui-funnel b { font-size: 22px; font-weight: 480; letter-spacing: -0.02em; }
+.wui-funnel li > div { height: 150px; margin-top: 12px; }
+.wui-funnel i { display: block; height: 100%; background: var(--c7); transform-origin: left; animation: wui-widen 0.6s var(--ease) backwards; }
+
+.wui-heatmap { display: grid; gap: 3px; width: 100%; min-width: 0; margin: 0; color: var(--wui-text-soft); font-size: 12px; line-height: 1.2; }
+.wui-heatmap > div { display: grid; grid-template-columns: 34px repeat(var(--columns), minmax(0, 1fr)); gap: 3px; align-items: center; }
+.wui-heatmap > div > i { aspect-ratio: 1; }
+.wui-heatmap i { border-radius: min(var(--r), 4px); background: var(--wui-gray-3); }
+.wui-heatmap > div > i { animation: wui-dot 0.4s backwards; transition: outline-color 0.1s, scale 0.2s var(--ease); }
+.wui-heatmap > div > i:hover { position: relative; scale: 1.25; }
+.wui-heatmap [data-level='1'] { background: var(--c3); }
+.wui-heatmap [data-level='2'] { background: var(--c4); }
+.wui-heatmap [data-level='3'] { background: var(--c5); }
+.wui-heatmap [data-level='4'] { background: var(--c6); }
+.wui-heatmap [data-level='5'] { background: var(--c7); }
+.wui-heatmap small { font-size: 11px; white-space: nowrap; }
+.wui-heatmap > figcaption { display: flex; align-items: center; gap: 4px; min-height: 20px; margin-top: 8px; font-size: 13px; }
+.wui-heatmap > figcaption > i { width: 12px; height: 12px; }
+.wui-heatmap b { color: var(--wui-text); font-weight: 540; }
+
+.wui-uptime { display: grid; gap: 10px; width: 100%; min-width: 0; color: var(--wui-text); font-size: 14px; line-height: 1.4; }
+.wui-uptime > div:first-child { display: flex; justify-content: space-between; gap: 16px; }
+.wui-uptime strong { font-weight: 520; }
+.wui-uptime span { color: var(--wui-text-soft); }
+.wui-uptime > [role='img'] { display: flex; height: 32px; }
+.wui-uptime i { flex: 1; min-width: 0; margin-inline: 1px; border-radius: min(var(--r), 3px); background: light-dark(#04983f, #22c55e); transform-origin: bottom; animation: wui-grow 0.4s var(--ease) backwards; transition: scale 0.18s var(--ease); }
+.wui-uptime i:hover { scale: 1 1.25; }
+.wui-uptime [data-state='fair'] { background: var(--wui-amber-7); }
+.wui-uptime [data-state='bad'] { background: light-dark(var(--wui-red-7), #ef4444); }
+.wui-uptime [data-state='unknown'] { background: var(--wui-gray-4); }
+@media (max-width: 560px) { .wui-funnel { grid-auto-flow: row; gap: 18px; } .wui-funnel li > div { height: 60px; } }

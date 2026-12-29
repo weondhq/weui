@@ -3,7 +3,7 @@ import { ChevronRightIcon } from '../assets/icons.js';
 import { cx } from './cx.js';
 import { Spinner } from './spinner.js';
 
-export interface MessageProps extends ComponentProps<'article'> {
+export interface ChatMessageProps extends ComponentProps<'article'> {
   /** Who wrote it. Decides the side and the look. */
   from: 'user' | 'assistant';
   /** The name above the message. */
@@ -11,54 +11,54 @@ export interface MessageProps extends ComponentProps<'article'> {
   /** Stands next to the message, such as an `Avatar` or an icon. */
   avatar?: ReactNode;
   /** The text is still coming in. Shows a cursor at its end. @default false */
-  isStreaming?: boolean;
+  streaming?: boolean;
   /** Buttons below the message, such as copy and try again. */
   actions?: ReactNode;
   /** The look: a bubble only for the person, bubbles for both, or none. @default 'mixed' */
-  kind?: 'mixed' | 'bubbles' | 'plain';
+  variant?: 'mixed' | 'bubbles' | 'plain';
 }
 
 /** One turn of a conversation. */
-export function Message({ from, name, avatar, isStreaming = false, actions, kind = 'mixed', className, children, ...props }: MessageProps) {
+export function ChatMessage({ from, name, avatar, streaming = false, actions, variant = 'mixed', className, children, ...props }: ChatMessageProps) {
   return (
-    <article className={cx('wui-message', className)} data-from={from} data-kind={kind} aria-busy={isStreaming || undefined} aria-label={typeof name === 'string' ? name : from === 'user' ? 'You' : 'Assistant'} {...props}>
+    <article className={cx('wui-message', className)} data-from={from} data-variant={variant} aria-busy={streaming || undefined} aria-label={typeof name === 'string' ? name : from === 'user' ? 'You' : 'Assistant'} {...props}>
       {avatar && <span className="wui-message-avatar">{avatar}</span>}
       <div>
         {name && <strong>{name}</strong>}
-        <div className="wui-message-text">{children}{isStreaming && <i aria-hidden="true" />}</div>
-        {actions && !isStreaming && <footer>{actions}</footer>}
+        <div className="wui-message-text">{children}{streaming && <i aria-hidden="true" />}</div>
+        {actions && !streaming && <footer>{actions}</footer>}
       </div>
     </article>
   );
 }
 
-export interface ThinkingProps extends Omit<ComponentProps<'details'>, 'children'> {
+export interface ReasoningProps extends Omit<ComponentProps<'details'>, 'children'> {
   /** The thoughts. They stay closed until somebody opens them. */
   children?: ReactNode;
   /** Whether the model still thinks. @default false */
-  isRunning?: boolean;
+  running?: boolean;
   /** How long it took, or has taken so far. */
   seconds?: number;
-  /** What it says while it runs. @default 'Thinking' */
+  /** What it says while it runs. @default 'Reasoning' */
   label?: string;
 }
 
 /** What a model thinks before it answers. */
-export function Thinking({ children, isRunning = false, seconds, label = 'Thinking', className, ...props }: ThinkingProps) {
+export function Reasoning({ children, running = false, seconds, label = 'Reasoning', className, ...props }: ReasoningProps) {
   return (
-    <details className={cx('wui-thinking', className)} data-running={isRunning || undefined} {...props}>
+    <details className={cx('wui-reasoning', className)} data-running={running || undefined} {...props}>
       <summary>
-        {isRunning ? <Spinner size={14} label="" /> : <ChevronRightIcon size={14} />}
-        <span>{isRunning ? label : seconds === undefined ? 'Thoughts' : `Thought for ${seconds} ${seconds === 1 ? 'second' : 'seconds'}`}</span>
-        {isRunning && seconds !== undefined && <small>{seconds} s</small>}
+        {running ? <Spinner size={14} label="" /> : <ChevronRightIcon size={14} />}
+        <span>{running ? label : seconds === undefined ? 'Thoughts' : `Thought for ${seconds} ${seconds === 1 ? 'second' : 'seconds'}`}</span>
+        {running && seconds !== undefined && <small>{seconds} s</small>}
       </summary>
       {children && <div>{children}</div>}
     </details>
   );
 }
 
-export interface SuggestionsProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'children'> {
-  /** What the suggestions are for. Only for screen readers. @default 'Suggestions' */
+export interface PromptSuggestionsProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'children'> {
+  /** What the suggestions are for. Only for screen readers. @default 'PromptSuggestions' */
   label?: string;
   /** A text, or a text with an icon. */
   items: readonly (string | { text: string; icon?: ReactNode })[];
@@ -67,7 +67,7 @@ export interface SuggestionsProps extends Omit<ComponentProps<'div'>, 'onSelect'
 }
 
 /** Ways to begin, or to go on. */
-export function Suggestions({ label = 'Suggestions', items, onSelect, className, ...props }: SuggestionsProps) {
+export function PromptSuggestions({ label = 'PromptSuggestions', items, onSelect, className, ...props }: PromptSuggestionsProps) {
   return (
     <div className={cx('wui-suggestions', className)} role="group" aria-label={label} {...props}>
       {items.map((item) => {
@@ -78,15 +78,15 @@ export function Suggestions({ label = 'Suggestions', items, onSelect, className,
   );
 }
 
-export interface SourcesProps extends Omit<ComponentProps<'ol'>, 'children'> {
+export interface CitationsProps extends Omit<ComponentProps<'ol'>, 'children'> {
   /** `title` and `href` of every page, in the order of their numbers. */
   items: readonly { title: ReactNode; href: string }[];
 }
 
 /** Where an answer comes from. */
-export function Sources({ items, className, ...props }: SourcesProps) {
+export function Citations({ items, className, ...props }: CitationsProps) {
   return (
-    <ol className={cx('wui-sources', className)} aria-label="Sources" {...props}>
+    <ol className={cx('wui-sources', className)} aria-label="Citations" {...props}>
       {items.map(({ title, href }, index) => (
         <li key={href}>
           <a href={href}>

@@ -8,12 +8,22 @@
 .wui-dialog-content { margin-top: 20px; }
 .wui-dialog-content .wui-dialog-error { margin: 0; color: var(--wui-red-9); }
 .wui-dialog-body > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 28px; }
-.wui-dialog[data-placement='sheet'] { height: 100dvh; max-height: none; margin: 0 0 0 auto; border-width: 0 0 0 1px; border-radius: 0; }
-.wui-dialog[data-placement='sheet'] .wui-dialog-body { grid-template-rows: auto auto 1fr auto; min-height: 100%; }
-.wui-dialog[data-placement='sheet'] .wui-dialog-body > footer { grid-row: 4; }
-.wui-dialog[open] { animation: wui-dialog 0.25s var(--ease); }
-.wui-dialog[data-placement='sheet'][open] { animation-name: wui-sheet; animation-duration: 0.35s; }
+.wui-dialog[data-placement='top'] { margin-top: 12vh; }
+.wui-dialog:is([data-placement='right'], [data-placement='left']) { height: 100dvh; max-height: none; border-width: 0 0 0 1px; border-radius: 0; }
+.wui-dialog[data-placement='right'] { margin: 0 0 0 auto; }
+.wui-dialog[data-placement='left'] { margin: 0 auto 0 0; border-width: 0 1px 0 0; }
+.wui-dialog:is([data-placement='right'], [data-placement='left']) .wui-dialog-body { grid-template-rows: auto auto 1fr auto; min-height: 100%; }
+.wui-dialog:is([data-placement='right'], [data-placement='left']) .wui-dialog-body > footer { grid-row: 4; }
+.wui-dialog[data-placement='bottom'] { width: 100%; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--r-box) var(--r-box) 0 0; }
+.wui-dialog[data-placement='bottom'] .wui-dialog-body { max-width: 640px; margin-inline: auto; padding-top: 28px; }
+.wui-dialog[data-placement='bottom'] .wui-dialog-body::before { content: ''; position: absolute; top: 10px; left: calc(50% - 20px); width: 40px; height: 4px; border-radius: var(--r); background: var(--wui-gray-5); }
+.wui-dialog[open] { animation: wui-dialog 0.28s var(--ease); }
 .wui-dialog[open]::backdrop { animation: wui-fade 0.2s; }
+.wui-dialog[data-placement='right'][open] { animation: wui-from-right 0.4s var(--ease); }
+.wui-dialog[data-placement='left'][open] { animation: wui-from-left 0.4s var(--ease); }
+.wui-dialog[data-placement='bottom'][open] { animation: wui-from-below 0.4s var(--ease); }
+@keyframes wui-from-right { from { translate: 100% 0; } }
+@keyframes wui-from-left { from { translate: -100% 0; } }
+@keyframes wui-from-below { from { translate: 0 100%; } }
 @keyframes wui-dialog { from { opacity: 0; scale: 0.96; translate: 0 8px; } }
-@keyframes wui-sheet { from { translate: 100% 0; } }
 @keyframes wui-fade { from { opacity: 0; } }

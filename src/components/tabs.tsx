@@ -23,12 +23,14 @@ export interface TabsProps<T extends string = string> {
   /** Gets the chosen value. */
   onChange?: (value: T) => void;
   /** The look: a line below, a box around all, or a filled mark. @default 'line' */
-  kind?: 'line' | 'box' | 'pills';
+  variant?: 'line' | 'boxed' | 'pills';
+  /** Side by side, or one below the other. @default 'horizontal' */
+  orientation?: 'horizontal' | 'vertical';
   className?: string;
 }
 
 /** Parts of one page that are read one at a time. */
-export function Tabs<T extends string>({ label, items, value, defaultValue, onChange, kind = 'line', className }: TabsProps<T>) {
+export function Tabs<T extends string>({ label, items, value, defaultValue, onChange, variant = 'line', orientation = 'horizontal', className }: TabsProps<T>) {
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue ?? items[0]?.value);
@@ -41,15 +43,15 @@ export function Tabs<T extends string>({ label, items, value, defaultValue, onCh
   const onKeyDown = (event: KeyboardEvent) => {
     const tabs = [...list.current!.querySelectorAll<HTMLButtonElement>('button:enabled')];
     const at = tabs.indexOf(document.activeElement as HTMLButtonElement);
-    const next = { ArrowRight: tabs[(at + 1) % tabs.length], ArrowLeft: tabs[(at || tabs.length) - 1], Home: tabs[0], End: tabs.at(-1) }[event.key];
+    const next = { [orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight']: tabs[(at + 1) % tabs.length], [orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft']: tabs[(at || tabs.length) - 1], Home: tabs[0], End: tabs.at(-1) }[event.key];
     if (!next) return;
     event.preventDefault();
     next.focus();
     next.click();
   };
   return (
-    <div className={cx('wui-tabs', className)} data-kind={kind}>
-      <div ref={list} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+    <div className={cx('wui-tabs', className)} data-variant={variant} data-orientation={orientation}>
+      <div ref={list} role="tablist" aria-orientation={orientation} aria-label={label} onKeyDown={onKeyDown}>
         {items.map((item) => {
           const isChosen = item === chosen;
           return (

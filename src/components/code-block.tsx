@@ -11,23 +11,23 @@ export interface CodeBlockProps {
   /** The name of the file, or what the code does. */
   title?: ReactNode;
   /** Numbers in front of the lines. They are not copied. @default false */
-  hasLineNumbers?: boolean;
+  showLineNumbers?: boolean;
   /** Numbers of the lines to point out. The first one is 1. */
-  marked?: readonly number[];
+  highlightLines?: readonly number[];
   className?: string;
 }
 
 /** Code with colors and a button to copy it. */
-export function CodeBlock({ code, language = 'tsx', title, hasLineNumbers = false, marked, className }: CodeBlockProps) {
+export function CodeBlock({ code, language = 'tsx', title, showLineNumbers = false, highlightLines, className }: CodeBlockProps) {
   const text = code.replace(/\n$/, '');
   return (
     <div className={cx('wui-code', className)}>
       {title && <div className="wui-code-title">{title}</div>}
       <CopyButton text={text} label="Copy code" iconOnly />
-      <pre tabIndex={0} data-numbers={hasLineNumbers || undefined}>
+      <pre tabIndex={0} data-numbers={showLineNumbers || undefined}>
         <code>
           {tokenLines(text, language).map((line, index) => (
-            <span key={index} data-marked={marked?.includes(index + 1) || undefined}>
+            <span key={index} data-marked={highlightLines?.includes(index + 1) || undefined}>
               {line.map(({ kind, text: part }, i) => (kind === 'plain' ? part : <i key={i} data-kind={kind}>{part}</i>))}
               {'\n'}
             </span>

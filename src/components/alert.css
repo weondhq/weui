@@ -1,0 +1,17 @@
+/* The color is in the area or in the bar. The icon has the color of the text. */
+.wui-alert { --mark: var(--wui-purple-7); --tint: var(--wui-purple-2); --edge: var(--wui-purple-5); --front: #fff; position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid transparent; border-radius: min(var(--r), 14px); color: var(--wui-text); font-size: 15px; line-height: 1.5; }
+.wui-alert[data-tone='good'] { --mark: var(--wui-green-7); --tint: var(--wui-green-2); --edge: var(--wui-green-5); }
+.wui-alert[data-tone='warning'] { --mark: var(--wui-amber-7); --tint: var(--wui-amber-2); --edge: var(--wui-amber-5); --front: #010101; }
+.wui-alert[data-tone='bad'] { --mark: var(--wui-red-7); --tint: var(--wui-red-2); --edge: var(--wui-red-5); }
+.wui-alert[data-variant='accent'] { padding-left: 24px; background: var(--wui-gray-2); }
+.wui-alert[data-variant='accent']::before { content: ''; position: absolute; top: 9px; bottom: 9px; left: 9px; width: 3px; border-radius: var(--r-mark); background: var(--mark); }
+.wui-alert[data-variant='soft'] { border-color: var(--edge); background: var(--tint); }
+.wui-alert[data-variant='solid'] { background: var(--mark); color: var(--front); }
+.wui-alert > svg { flex: none; margin-top: 3px; }
+.wui-alert > div { flex: 1; min-width: 0; color: var(--wui-text-soft); }
+.wui-alert strong { display: block; color: var(--wui-text); font-weight: 540; }
+.wui-alert[data-variant='solid'] > div, .wui-alert[data-variant='solid'] strong { color: inherit; }
+.wui-alert > :is(a, button) { align-self: center; }
+.wui-alert[data-line]:has(> button, > a) { align-items: center; }
+.wui-alert[data-line]:has(> button, > a) > svg { margin-top: 0; }
+.wui-alert { animation: wui-panel 0.35s var(--ease); }

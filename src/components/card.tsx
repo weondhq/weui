@@ -12,16 +12,16 @@ export interface CardProps extends Omit<ComponentProps<'article'>, 'title'> {
   aside?: ReactNode;
   /** Buttons and links at the lower end. */
   actions?: ReactNode;
-  /** The look: a frame, a tinted area, a lower edge, or a solid area. @default 'line' */
-  kind?: 'line' | 'soft' | 'raised' | 'solid';
+  /** The look: a frame, a tinted area, a lower edge, or a solid area. @default 'outline' */
+  variant?: 'outline' | 'soft' | 'raised' | 'solid';
   /** Makes the whole card a link. */
   href?: string;
 }
 
 /** Holds together what belongs to one thing. */
-export function Card({ title, text, icon, aside, actions, kind = 'line', href, className, children, ...props }: CardProps) {
+export function Card({ title, text, icon, aside, actions, variant = 'outline', href, className, children, ...props }: CardProps) {
   return (
-    <article className={cx('wui-card', className)} data-kind={kind} data-link={href ? '' : undefined} {...props}>
+    <article className={cx('wui-card', className)} data-variant={variant} data-link={href ? '' : undefined} {...props}>
       {icon && <span className="wui-card-icon">{icon}</span>}
       {(title || aside) && (
         <header>
@@ -47,7 +47,7 @@ export interface StatProps extends Omit<ComponentProps<'div'>, 'children'> {
   isGood?: boolean;
   /** Stands before the label. */
   icon?: ReactNode;
-  /** A small chart below, such as `Sparkline` or `Bars`. */
+  /** A small chart below, such as `Sparkline` or `SparkBars`. */
   chart?: ReactNode;
 }
 

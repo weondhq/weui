@@ -1,0 +1,85 @@
+.wui-ticker { display: inline-flex; line-height: 1.2; white-space: pre; }
+.wui-ticker > span { display: block; height: 1.2em; overflow: clip; }
+.wui-ticker > span > span { display: grid; justify-items: center; translate: 0 calc(var(--digit) * -10%); transition: translate 0.7s var(--ease); }
+.wui-ticker > .wui-ticker-sign { overflow: visible; }
+
+.wui-morph { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wui-morph > path { transition: d 0.3s var(--ease); }
+
+.wui-text > span > b { display: inline-block; width: 0.52em; height: 1em; margin-left: 0.12em; background: var(--wui-coral-7); vertical-align: -0.14em; animation: wui-blink 0.9s steps(2, jump-none) infinite; }
+.wui-text > span > i { color: var(--wui-link); font-style: normal; }
+.wui-text[data-variant='rise'] > span { display: inline-block; overflow: clip; white-space: pre; vertical-align: bottom; }
+.wui-text[data-variant='rise'] > span > span { display: inline-block; animation: wui-word 0.6s var(--ease) backwards; }
+@keyframes wui-word { from { translate: 0 105%; } }
+
+.wui-tilt { perspective: 900px; }
+.wui-tilt > div { height: 100%; transform-style: preserve-3d; transition: transform 0.35s var(--ease); }
+.wui-tilt [data-depth] { transform: translateZ(36px); }
+
+.wui-dock { width: fit-content; max-width: 100%; padding-top: 34px; }
+.wui-dock > ul { display: flex; align-items: flex-end; gap: 6px; height: 60px; margin: 0; padding: 0 8px 8px; border: 1px solid var(--wui-line); border-radius: min(calc(var(--wui-radius) * 1.3), 22px); background: var(--wui-surface); list-style: none; }
+.wui-dock li { --size: calc(42px + var(--grow, 0) * 22px); position: relative; display: grid; justify-items: center; }
+.wui-dock :is(a, button) { display: grid; place-items: center; width: var(--size); height: var(--size); padding: 0; border: 1px solid var(--wui-line); border-radius: var(--r); background: var(--wui-page); color: var(--wui-text); text-decoration: none; cursor: pointer; transition: width 0.16s ease-out, height 0.16s ease-out, translate 0.2s var(--ease); }
+.wui-dock :is(a, button):active { translate: 0 -8px; }
+.wui-dock :is(a, button) > svg { width: 46%; height: 46%; }
+.wui-dock [aria-current]::after { content: ''; position: absolute; bottom: -6px; width: 5px; height: 3px; border-radius: var(--r-mark); background: var(--wui-accent); }
+.wui-dock li > span { position: absolute; bottom: calc(100% + 8px); padding: 4px 9px; border-radius: min(var(--r), 8px); background: var(--wui-solid); color: var(--wui-on-solid); font-size: 13px; font-weight: 500; line-height: 1.3; white-space: nowrap; opacity: 0; translate: 0 4px; pointer-events: none; transition: opacity 0.12s, translate 0.2s var(--ease); }
+.wui-dock li:is(:hover, :has(:focus-visible)) > span { opacity: 1; translate: 0; }
+
+.wui-carousel { min-width: 0; width: 100%; color: var(--wui-text); }
+.wui-carousel > div { position: relative; display: grid; grid-auto-columns: calc((100% - 14px * (var(--per-view) - 1)) / var(--per-view)); grid-auto-flow: column; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.wui-carousel > div > div { min-width: 0; scroll-snap-align: start; }
+.wui-carousel > footer { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.wui-carousel > footer > button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--wui-gray-5); border-radius: var(--r); background: none; color: inherit; cursor: pointer; transition: border-color 0.15s, scale 0.2s var(--ease); }
+.wui-carousel > footer > button:hover:enabled { border-color: var(--wui-text); }
+.wui-carousel > footer > button:active:enabled { scale: 0.92; }
+.wui-carousel > footer > button:disabled { opacity: 0.35; cursor: not-allowed; }
+.wui-carousel > footer > span { display: flex; }
+.wui-carousel > footer > span > button { padding: 8px 3px; border: 0; background: none; cursor: pointer; }
+.wui-carousel > footer > span > button::before { content: ''; display: block; width: 8px; height: 8px; border-radius: var(--r-mark); background: var(--wui-gray-5); transition: width 0.3s var(--ease), background-color 0.2s; }
+.wui-carousel > footer [aria-current]::before { width: 24px; background: var(--wui-accent); }
+@media (max-width: 640px) { .wui-carousel > div { grid-auto-columns: 86%; } }
+
+.wui-compare { position: relative; display: grid; overflow: clip; border-radius: var(--r-box); color: #fff; font-size: 13px; line-height: 1.3; user-select: none; }
+.wui-compare > div { grid-area: 1 / 1; min-width: 0; }
+.wui-compare > div:nth-child(2) { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.wui-compare > span { position: absolute; top: 12px; left: 12px; padding: 4px 9px; border-radius: min(var(--r), 8px); background: #010101; pointer-events: none; }
+.wui-compare > span + span { right: 12px; left: auto; }
+.wui-compare > input { position: absolute; inset: 0 -22px; appearance: none; z-index: 2; width: calc(100% + 44px); height: 100%; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; }
+.wui-compare > input::-webkit-slider-runnable-track { height: 100%; }
+.wui-compare > input::-webkit-slider-thumb { appearance: none; width: 44px; height: 100%; }
+.wui-compare > input::-moz-range-thumb { width: 44px; height: 100%; border: 0; opacity: 0; }
+.wui-compare > i { position: absolute; inset: 0 auto 0 calc(var(--at) - 1px); display: grid; place-items: center; width: 2px; background: #fff; pointer-events: none; }
+.wui-compare > i::before { content: ''; position: absolute; width: 40px; height: 34px; border-radius: var(--wui-radius); background: #fff; transition: scale 0.25s var(--ease); }
+.wui-compare > input:active + i::before { scale: 0.86; }
+.wui-compare > i > svg { position: absolute; color: #010101; }
+.wui-compare > i > svg:first-child { translate: -8px 0; }
+.wui-compare > i > svg:last-child { translate: 8px 0; }
+.wui-compare > input:focus-visible { outline-offset: -4px; }
+
+.wui-sortable { display: grid; gap: 8px; width: 100%; min-width: 0; margin: 0; padding: 0; color: var(--wui-text); font-size: 15px; line-height: 1.4; list-style: none; }
+.wui-sortable > li { display: flex; align-items: center; gap: 4px; min-height: 46px; padding-right: 14px; border: 1px solid var(--wui-line); border-radius: min(var(--r), 14px); background: var(--wui-page); }
+.wui-sortable[data-held] > li:not([data-held]) { transition: transform 0.22s var(--ease); }
+.wui-sortable > [data-held] { z-index: 1; border-color: var(--wui-accent); box-shadow: var(--shadow); }
+.wui-sortable > li > button { display: grid; flex: none; place-items: center; width: 38px; height: 44px; padding: 0; border: 0; border-radius: min(var(--r), 12px); background: none; color: var(--wui-text-soft); cursor: grab; touch-action: none; }
+.wui-sortable > li > button:active { cursor: grabbing; }
+.wui-sortable > li > button:hover { color: var(--wui-text); }
+.wui-sortable > li > div { flex: 1; min-width: 0; }
+
+.wui-slide { position: relative; display: grid; place-items: center; width: 100%; max-width: 320px; height: 48px; overflow: clip; border-radius: var(--r); background: var(--wui-gray-3); color: var(--wui-text); font-size: 15px; font-weight: 520; user-select: none; }
+.wui-slide::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(48px + (100% - 48px) * var(--share)); border-radius: inherit; background: var(--wui-accent); transition: width 0.35s var(--ease); }
+.wui-slide > span { position: relative; padding-left: 32px; opacity: calc(1 - var(--share) * 1.6); transition: opacity 0.2s; }
+.wui-slide[data-done] > span { padding: 0; color: var(--wui-on-accent); opacity: 1; animation: wui-panel 0.3s var(--ease); }
+.wui-slide > button { position: absolute; top: 4px; left: calc(4px + (100% - 48px) * var(--share)); display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: max(0px, calc(var(--r) - 4px)); background: #fff; color: #010101; cursor: grab; touch-action: none; transition: left 0.35s var(--ease); }
+.wui-slide[data-held] > button, .wui-slide[data-held]::before { transition: none; }
+
+.wui-hold { position: relative; overflow: clip; isolation: isolate; touch-action: none; }
+.wui-hold::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: rgb(0 0 0 / 0.32); transform: scaleX(0); transform-origin: left; transition: transform 0.25s var(--ease); }
+.wui-hold[data-held]::before { transform: scaleX(1); transition: transform var(--time) linear; }
+.wui-hold:is([data-variant='outline'], [data-variant='ghost'], [data-variant='soft'])::before { background: var(--wui-purple-4); }
+
+.wui-marquee { display: flex; width: 100%; min-width: 0; overflow: clip; }
+.wui-marquee > div { display: flex; flex: none; align-items: center; justify-content: space-around; gap: 48px; min-width: 100%; padding-right: 48px; animation: wui-pass var(--time) linear infinite; }
+.wui-marquee[data-direction='right'] > div { animation-direction: reverse; }
+.wui-marquee:hover > div { animation-play-state: paused; }
+@keyframes wui-pass { to { translate: -100% 0; } }

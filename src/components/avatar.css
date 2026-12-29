@@ -1,8 +1,3 @@
-.wui-avatar { --back: var(--wui-gray-3); --front: var(--wui-gray-9); display: inline-grid; flex: none; place-items: center; overflow: hidden; border-radius: var(--r); background: var(--back); color: var(--front); font-weight: 600; line-height: 1; letter-spacing: 0; user-select: none; }
-.wui-avatar[data-color='purple'] { --back: var(--wui-purple-4); --front: var(--wui-purple-10); }
-.wui-avatar[data-color='sky'] { --back: var(--wui-sky-4); --front: var(--wui-sky-10); }
-.wui-avatar[data-color='green'] { --back: var(--wui-green-4); --front: var(--wui-green-10); }
-.wui-avatar[data-color='amber'] { --back: var(--wui-amber-4); --front: var(--wui-amber-10); }
-.wui-avatar[data-color='red'] { --back: var(--wui-red-4); --front: var(--wui-red-10); }
+.wui-avatar { display: inline-grid; flex: none; place-items: center; overflow: hidden; border-radius: var(--r); background: var(--c4, var(--wui-gray-3)); color: var(--c10, var(--wui-gray-9)); font-weight: 600; line-height: 1; letter-spacing: 0; user-select: none; }
 .wui-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wui-avatar-group { display: inline-flex; gap: 2px; }

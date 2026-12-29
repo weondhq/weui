@@ -6,12 +6,12 @@ export interface AccordionProps extends ComponentProps<'div'> {
   /** `AccordionItem` elements. */
   children: ReactNode;
   /** The look: lines between the items, or a box around each of them. @default 'lines' */
-  kind?: 'lines' | 'boxes';
+  variant?: 'lines' | 'separated';
 }
 
 /** Questions that open one below the other. Works without JavaScript, and the browser's search finds closed parts. */
-export function Accordion({ kind = 'lines', className, ...props }: AccordionProps) {
-  return <div className={cx('wui-accordion', className)} data-kind={kind} {...props} />;
+export function Accordion({ variant = 'lines', className, ...props }: AccordionProps) {
+  return <div className={cx('wui-accordion', className)} data-variant={variant} {...props} />;
 }
 
 export interface AccordionItemProps extends Omit<ComponentProps<'details'>, 'title'> {

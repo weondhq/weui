@@ -50,7 +50,7 @@ export function FileTree({ label, files, value, onSelect, className }: FileTreeP
   return <nav className={cx('wui-files', className)} aria-label={label}><Branch files={files} parent="" value={value} onSelect={onSelect} /></nav>;
 }
 
-export interface DropZoneProps {
+export interface FileUploadProps {
   /** What to drop, such as "Drop your files here". */
   title: ReactNode;
   /** What is allowed, such as types and sizes. */
@@ -65,12 +65,12 @@ export interface DropZoneProps {
 }
 
 /** Takes files that are dropped on it. Pressing it opens the file picker. */
-export function DropZone({ title, text, onFiles, accept, multiple = true, className }: DropZoneProps) {
+export function FileUpload({ title, text, onFiles, accept, multiple = true, className }: FileUploadProps) {
   const id = useId();
   const [isOver, setIsOver] = useState(false);
   return (
     <label
-      className={cx('wui-drop', className)}
+      className={cx('wui-upload', className)}
       data-over={isOver || undefined}
       onDragOver={(event) => { event.preventDefault(); setIsOver(true); }}
       onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOver(false); }}

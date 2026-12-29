@@ -1,3 +1,5 @@
+<a href="https://weond.com"><img align="right" src="https://weond.com/brand/badge/runs-on-weond-dark.svg" alt="Runs on Weond"></a>
+
 <a href="https://weond.com/ui">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://weond.com/brand/logo/weond-logo-white.svg">
@@ -7,9 +9,9 @@
 
 # Weond UI
 
-The design system of [Weond](https://weond.com): React components for apps and AI agents, colors, icons and logos. You set the corners, the motion and the icons, and all components follow.
+The design system of [Weond](https://weond.com): 94 React components for apps, analytics and AI agents, 30 color scales, 216 icons and the Weond logos. You set the corners, the motion and the icons, and all components follow.
 
-[Documentation](https://weond.com/ui) · [Components](https://weond.com/ui/components) · [Colors](https://weond.com/ui/colors) · [Icons](https://weond.com/ui/assets)
+[Documentation](https://weond.com/ui) · [Components](https://weond.com/ui/components) · [Colors](https://weond.com/ui/colors) · [Icons](https://weond.com/ui/assets) · [Terminal themes](https://weond.com/ui/terminal)
 
 ## Install
 
@@ -47,7 +49,7 @@ The package has three entry points and two stylesheets:
 | --- | --- |
 | `@weond/ui/components` | The React components |
 | `@weond/ui/assets` | Icons and the Weond logos, as React components |
-| `@weond/ui/colors` | The colors, for use in JavaScript |
+| `@weond/ui/colors` | The colors and the terminal themes, for use in JavaScript |
 | `@weond/ui/styles.css` | The styles of the components, with all colors |
 | `@weond/ui/colors.css` | The colors alone, as CSS variables |
 
@@ -66,19 +68,22 @@ Four settings change every component at once. Put them on the page, or on a part
 <html style="--wui-radius: 8px" data-theme="dark" data-motion="off">
 ```
 
-`ThemeSwitch` sets `data-theme` for you and remembers the choice. Many components also have a `kind` that changes their look, such as `<Button kind="raised">`, `<Tabs kind="pills">` or `<Meter kind="ring">`. You can try all of this at [weond.com/ui/components](https://weond.com/ui/components).
+`ThemeSwitcher` sets `data-theme` for you and remembers the choice. Many components also have a `variant` that changes their look, such as `<Button variant="raised">`, `<Tabs variant="pills">` or `<Pagination variant="dots">`. You can try all of this at [weond.com/ui/components](https://weond.com/ui/components).
 
 ## Components
 
 | | |
 | --- | --- |
-| Actions | Button, ButtonLink, IconButton, ButtonGroup, CopyButton, Menu, ContextMenu |
-| AI and agents | PromptInput, Message, Thinking, ToolCall, AgentPlan, Approval, AgentCard, Diff, Suggestions, Sources, Voice |
-| Forms | Field, Input, SearchInput, CodeInput, Textarea, Select, Checkbox, RadioGroup, SegmentedControl, Slider, Switch, DropZone |
-| Content | Accordion, Avatar, AvatarGroup, Badge, Card, CodeBlock, Facts, FileTree, Kbd, Snippet, Table, Timeline |
-| Numbers and states | Bars, Meter, Skeleton, Sparkline, Spinner, Stat, Status, Steps |
-| Messages | ConfirmDialog, Dialog, EmptyState, Note, Toaster, Tooltip |
-| Navigation | Breadcrumbs, Pagination, Tabs, ThemeSwitch |
+| Actions | Button, ButtonLink, IconButton, ButtonGroup, CopyButton, CommandPalette, ContextMenu, DropdownMenu, HoldButton, SlideToConfirm, Toggle |
+| AI and agents | PromptInput, ChatMessage, Reasoning, ToolCall, ToolApproval, TaskList, AgentCard, CodeDiff, PromptSuggestions, Citations, VoiceVisualizer |
+| Analytics | AreaChart, BarChart, DonutChart, BarList, FunnelChart, Heatmap, UptimeBar, Stat, NumberTicker, Progress, SparkBars, Sparkline |
+| Forms | Field, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Slider, Combobox, DatePicker, Calendar, FileUpload, NumberInput, OTPInput, PasswordInput, Rating, SearchInput, SegmentedControl, TagInput |
+| Content | Accordion, AccordionItem, Avatar, AvatarGroup, Badge, Card, Carousel, CodeBlock, DescriptionList, FileTree, ImageComparison, Kbd, Snippet, SortableList, Table, Terminal, Timeline |
+| Feedback | Alert, AlertDialog, Dialog, Drawer, EmptyState, HoverCard, Popover, Skeleton, Spinner, StatusIndicator, Stepper, Toaster, Tooltip |
+| Navigation | Breadcrumbs, Dock, Pagination, Tabs, ThemeSwitcher |
+| Motion | DotMatrix, DitherBackground, AnimatedIcon, AnimatedText, Marquee, TiltCard |
+
+Two functions belong to them: `toast()` shows a message in the `Toaster`, and `confetti()` celebrates.
 
 Every component has a page with live examples, their code and all of its properties.
 
@@ -87,16 +92,16 @@ Form controls, dialogs and accordions are built on the elements of the browser, 
 ### Chat and agents
 
 ```tsx
-import { Message, PromptInput, ToolCall } from '@weond/ui/components';
+import { ChatMessage, PromptInput, ToolCall } from '@weond/ui/components';
 
 export function Chat({ onSend }: { onSend: (text: string) => void }) {
   return (
     <>
-      <Message from="user">Why did the last build fail?</Message>
-      <Message from="assistant">
+      <ChatMessage from="user">Why did the last build fail?</ChatMessage>
+      <ChatMessage from="assistant">
         <ToolCall name="read_log" target="build 42" state="done" duration="0.2 s" />
         The build needs Node 22. Change the version in the settings.
-      </Message>
+      </ChatMessage>
       <PromptInput onSubmit={onSend} />
     </>
   );
@@ -105,13 +110,27 @@ export function Chat({ onSend }: { onSend: (text: string) => void }) {
 
 These components only draw. They work with any model and any library, because you pass them plain text and states.
 
+### Charts
+
+```tsx
+import { AreaChart } from '@weond/ui/components';
+
+<AreaChart
+  label="Visitors of the last three days"
+  labels={['Mon', 'Tue', 'Wed']}
+  series={[{ name: 'Visitors', values: [1240, 1680, 1510] }]}
+/>
+```
+
+The charts are drawn as SVG without a chart library. The pointer, a finger and the arrow keys all show the values, and a screen reader hears them too.
+
 ### Server components
 
 Components that need the browser are marked with `'use client'`. The others, such as `Badge`, `Table` and `Button`, also render in React Server Components.
 
 ## Colors
 
-There are six scales (`gray`, `purple`, `sky`, `green`, `amber` and `red`) with ten steps each. A step has the same job in every scale:
+There are 30 scales with ten steps each: five grays, and the way around the color wheel from `pink` and `red` through `green` and `blue` to `magenta`, plus `brown` and `bronze`. A step has the same job in every scale:
 
 | Steps | For |
 | --- | --- |
@@ -135,6 +154,10 @@ palette.light.purple[7]; // '#4f46ff', for a canvas or an email
 ```
 
 The tests check that quiet text on steps 1 to 3 reaches a contrast of 4.5:1, and normal text 7:1.
+
+### Terminal themes
+
+`TERMINAL_THEMES` holds four themes with 16 colors each, which the `Terminal` component uses as well. At [weond.com/ui/terminal](https://weond.com/ui/terminal) you can download them for Ghostty, Alacritty, Kitty, WezTerm, foot, iTerm2, Windows Terminal, VS Code and Warp.
 
 ## Icons
 
@@ -169,7 +192,7 @@ npm install
 npm test
 ```
 
-`npm test` builds `dist` and checks it: every component has to render on a server, every class needs a rule in the stylesheet, corners have to follow `--wui-radius`, and every property needs a description. Those descriptions are the comments in the source. They end up in `dist/props.json`, which the documentation reads.
+`npm test` builds `dist` and checks it: every component has to render on a server, every class needs a rule in the stylesheet, corners have to follow `--wui-radius`, every property needs a description, and this README has to name every component. Those descriptions are the comments in the source. They end up in `dist/props.json`, which the documentation reads.
 
 ```text
 src/components   One file per component, with its styles next to it

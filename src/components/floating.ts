@@ -12,10 +12,10 @@ export interface Anchor {
 }
 
 /** Lifts an element above everything else and keeps it next to its anchor and inside the window. */
-export function useFloating(element: RefObject<HTMLElement | null>, isOpen: boolean, anchor: () => Anchor | undefined, align: 'start' | 'center' | 'end', side: 'below' | 'above' = 'below') {
+export function useFloating(element: RefObject<HTMLElement | null>, open: boolean, anchor: () => Anchor | undefined, align: 'start' | 'center' | 'end', side: 'below' | 'above' = 'below') {
   useBrowserLayoutEffect(() => {
     const floating = element.current;
-    if (!isOpen || !floating) return;
+    if (!open || !floating) return;
     if (!floating.matches(':popover-open')) floating.showPopover();
     const place = () => {
       const target = anchor();
