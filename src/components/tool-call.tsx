@@ -59,13 +59,18 @@ export interface ToolApprovalProps extends Omit<ComponentProps<'section'>, 'titl
   answer?: 'allowed' | 'denied';
 }
 
+const INVISIBLE = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+const TURNS_TEXT = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+/** Writes characters that hide or turn text around as what they are, so that what is read is what runs. */
+const escaped = (text: string, signs: RegExp) => text.replace(signs, (sign) => `\\u${sign.charCodeAt(0).toString(16).padStart(4, '0')}`);
+
 /** An agent asks before it does something that matters. */
 export function ToolApproval({ title, text, command, onAllow, onDeny, onAlways, answer, className, ...props }: ToolApprovalProps) {
   return (
     <section className={cx('wui-tool-approval', className)} data-answer={answer} {...props}>
       <header><ShieldIcon size={18} /><strong>{title}</strong></header>
       {text && <p>{text}</p>}
-      {command && <pre tabIndex={0}><code>{command}</code></pre>}
+      {command && <pre tabIndex={0}><code>{escaped(command, INVISIBLE)}</code></pre>}
       <footer>
         {answer ? <span role="status">{answer === 'allowed' ? 'You allowed this.' : 'You said no.'}</span> : (
           <>
@@ -86,9 +91,22 @@ export interface CodeDiffProps extends Omit<ComponentProps<'details'>, 'children
   patch: string;
 }
 
+/** Leaves out the lines that name the files. A changed line can look like one, as “++ x” becomes “+++ x” in a diff. */
+function changedLines(patch: string): string[] {
+  const lines = patch.replace(/\n$/, '').split('\n');
+  let isHeader = true;
+  return lines.filter((line, index) => {
+    if (line.startsWith('diff ')) isHeader = true;
+    if (!isHeader) return true;
+    if (/^(?:diff |index )/.test(line) || (line.startsWith('--- ') && lines[index + 1]?.startsWith('+++ '))) return false;
+    isHeader = false;
+    return !(line.startsWith('+++ ') && lines[index - 1]?.startsWith('--- '));
+  });
+}
+
 /** What changed in a file. */
 export function CodeDiff({ file, patch, className, ...props }: CodeDiffProps) {
-  const lines = patch.replace(/\n$/, '').split('\n').filter((line) => !/^(?:diff |index |--- |\+\+\+ )/.test(line));
+  const lines = changedLines(patch);
   const count = (sign: string) => lines.filter((line) => line.startsWith(sign)).length;
   return (
     <details className={cx('wui-diff', className)} open {...props}>
@@ -97,7 +115,7 @@ export function CodeDiff({ file, patch, className, ...props }: CodeDiffProps) {
         <ins aria-label={`${count('+')} lines added`}>+{count('+')}</ins><del aria-label={`${count('-')} lines removed`}>−{count('-')}</del>
       </summary>
       <pre tabIndex={0}><code>
-        {lines.map((line, index) => <span key={index} data-kind={line.startsWith('+') ? 'added' : line.startsWith('-') ? 'removed' : line.startsWith('@@') ? 'place' : undefined}>{line || ' '}{'\n'}</span>)}
+        {lines.map((line, index) => <span key={index} data-kind={line.startsWith('+') ? 'added' : line.startsWith('-') ? 'removed' : line.startsWith('@@') ? 'place' : undefined}>{escaped(line, TURNS_TEXT) || ' '}{'\n'}</span>)}
       </code></pre>
     </details>
   );

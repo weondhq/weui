@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { CopyButton } from './copy-button.js';
 import { cx } from './cx.js';
 import { tokenLines, type Language } from './highlight.js';
@@ -20,13 +20,14 @@ export interface CodeBlockProps {
 /** Code with colors and a button to copy it. */
 export function CodeBlock({ code, language = 'tsx', title, showLineNumbers = false, highlightLines, className }: CodeBlockProps) {
   const text = code.replace(/\n$/, '');
+  const lines = useMemo(() => tokenLines(text, language), [text, language]);
   return (
     <div className={cx('wui-code', className)}>
       {title && <div className="wui-code-title">{title}</div>}
       <CopyButton text={text} label="Copy code" iconOnly />
       <pre tabIndex={0} data-numbers={showLineNumbers || undefined}>
         <code>
-          {tokenLines(text, language).map((line, index) => (
+          {lines.map((line, index) => (
             <span key={index} data-marked={highlightLines?.includes(index + 1) || undefined}>
               {line.map(({ kind, text: part }, i) => (kind === 'plain' ? part : <i key={i} data-kind={kind}>{part}</i>))}
               {'\n'}

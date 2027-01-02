@@ -199,3 +199,33 @@ test('a server and a browser draw the same calendar on different days', (context
   // The keyboard starts on a day that can be chosen.
   assert.match(html(ui.Calendar, { month: '2026-12', min: '2026-12-10' }), /tabindex="0" aria-label="Thursday, December 10"/i);
 });
+
+test('a citation names the site that its link leads to', () => {
+  const shown = (href) => html(ui.Citations, { items: [{ title: 'Docs', href }] });
+  assert.match(shown('https://docs.trusted.example--------@evil.example/a'), /<small>evil\.example<\/small>/);
+  assert.match(shown('https://www.example.com/a'), /href="https:\/\/www\.example\.com\/a".*<small>example\.com<\/small>/);
+  assert.match(shown('/docs/a'), /href="\/docs\/a"/);
+  assert.doesNotMatch(shown('javascript:alert(1)'), /href/);
+});
+
+test('hostile text stays quick to draw', () => {
+  const bad = { series: [{ name: 'a', values: [1_000_000] }, { name: 'b', values: [-999_999] }], labels: ['x'], label: 'x', variant: 'blocks' };
+  assert.ok(html(ui.BarChart, bad).length < 100_000);
+  for (const [language, part] of [['css', 'a'], ['css', '/*'], ['tsx', '/*'], ['tsx', '`\\'], ['tsx', "'"], ['bash', '\n'], ['json', '"\\'], ['json', '"\\\n'], ['css', 'a\n'], ['tsx', '<a ']]) {
+    const started = performance.now();
+    html(ui.CodeBlock, { code: part.repeat(Math.floor(48_000 / part.length)), language });
+    const took = performance.now() - started;
+    assert.ok(took < 1500, `${language} ${JSON.stringify(part)}: ${Math.round(took)} ms`);
+  }
+});
+
+test('a diff and a command show everything that is in them', () => {
+  const patch = 'diff --git a/x b/x\nindex 1..2\n--- a/x\n+++ b/x\n@@ -1 +1,2 @@\n a\n+++ window.x, send(secret)\n--- y\n';
+  const shown = html(ui.CodeDiff, { file: 'x', patch });
+  assert.match(shown, /\+\+\+ window\.x, send\(secret\)/);
+  assert.match(shown, /1 lines added/);
+  assert.match(shown, /--- y/);
+  assert.doesNotMatch(shown, /a\/x|index 1/);
+  const asked = html(ui.ToolApproval, { title: 'Run?', command: 'rm \u202Efoo\u200B', onAllow: none, onDeny: none });
+  assert.match(asked, /rm \\u202efoo\\u200b/);
+});

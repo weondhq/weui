@@ -83,16 +83,27 @@ export interface CitationsProps extends Omit<ComponentProps<'ol'>, 'children'> {
   items: readonly { title: ReactNode; href: string }[];
 }
 
+/** The site that a link really leads to: in https://trusted.example@other.example/ that is the second name. Null for what is no web address. */
+function hostOf(href: string): string | null {
+  try {
+    const { protocol, hostname } = new URL(href, 'https://own.invalid');
+    if (protocol !== 'https:' && protocol !== 'http:') return null;
+    return hostname === 'own.invalid' ? '' : hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+}
+
 /** Where an answer comes from. */
 export function Citations({ items, className, ...props }: CitationsProps) {
   return (
     <ol className={cx('wui-sources', className)} aria-label="Citations" {...props}>
       {items.map(({ title, href }, index) => (
         <li key={index}>
-          <a href={href}>
+          <a href={hostOf(href) === null ? undefined : href}>
             <span>{index + 1}</span>
             <strong>{title}</strong>
-            <small>{href.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</small>
+            <small>{hostOf(href)}</small>
           </a>
         </li>
       ))}

@@ -34,7 +34,7 @@ export function BarChart({ label, labels, series, variant = 'grouped', height = 
   const named = series.map((entry, index) => ({ ...entry, color: entry.color ?? CHART_COLORS[index % CHART_COLORS.length]! }));
   const shown = named.filter(({ name }) => !hidden.has(name));
   const isStacked = variant !== 'grouped';
-  const sums = labels.map((_, index) => (isStacked ? shown.reduce((sum, { values }) => sum + (values[index] ?? 0), 0) : Math.max(0, ...shown.map(({ values }) => values[index] ?? 0))));
+  const sums = labels.map((_, index) => (isStacked ? shown.reduce((sum, { values }) => sum + Math.max(0, values[index] ?? 0), 0) : Math.max(0, ...shown.map(({ values }) => values[index] ?? 0))));
   const steps = ticks(Math.max(0, ...sums));
   const top = steps.at(-1)!;
   const left = 44;
@@ -69,7 +69,7 @@ export function BarChart({ label, labels, series, variant = 'grouped', height = 
               <g key={index} className="wui-chart-group" data-dim={(marked !== null && marked !== index) || undefined} onPointerEnter={() => setAt(index)} onPointerDown={() => choose(index)}>
                 <rect className="wui-chart-hit" x={left + slot * index} y={0} width={slot} height={height} />
                 {shown.map(({ name: row, values, color }, order) => {
-                  const size = Math.max(values[index] ? 2 : 0, heightOf(values[index] ?? 0));
+                  const size = Math.max(values[index] ? 2 : 0, heightOf(Math.max(0, values[index] ?? 0))); // Nothing is drawn below the line, and a stack never gets higher than the chart.
                   const each = isStacked ? group : group / shown.length;
                   const x = isStacked ? start : start + each * order;
                   y -= isStacked ? size : 0;
